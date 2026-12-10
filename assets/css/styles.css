@@ -1738,3 +1738,17 @@ h1 .accent, h2 .accent { color: var(--oceano); }
 .allies-bar--static .logos__row { display: grid; grid-template-columns: repeat(2, 1fr); justify-items: center; gap: 22px 18px; }
 @media (min-width: 560px) { .allies-bar--static .logos__row { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 900px) { .allies-bar--static .logos__row { grid-template-columns: repeat(5, 1fr); gap: 26px 32px; } }
+
+/* ---------- Botones con la letra de las pestañas «Para personas / Para empresas»;
+   Roboto Mono queda solo en las etiquetas ---------- */
+.btn, .sol__cta { font-family: var(--font); font-weight: 600; font-size: var(--fs-sm); word-spacing: normal; letter-spacing: 0; }
+.btn--sm { font-size: 0.8125rem; }
+
+/* ---------- Cierre «Estamos para ayudarte»: título más pequeño ---------- */
+.cta .cta__title { font-size: clamp(1.3rem, 0.7rem + 2.4vw, 2.35rem); }
+
+/* ---------- Burbujas del chat de la portada: después de entrar siguen flotando ---------- */
+@keyframes chat-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.hero-chat--in.hero-in { animation: rise 0.9s var(--ease-k) 0.9s both, chat-float 4.5s ease-in-out 1.8s infinite; }
+.hero-chat--out.hero-in { animation: rise 0.9s var(--ease-k) 1.5s both, chat-float 4.5s ease-in-out 2.4s infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-chat.hero-in { animation: none; } }
