@@ -28,7 +28,7 @@
   --line-strong: #c6d5ec;
 
   --ink: var(--cielo);
-  --ink-2: #33509b;
+  --ink-2: var(--cielo);
   --muted: #56679a;
   --dim: #9babcf;
 
