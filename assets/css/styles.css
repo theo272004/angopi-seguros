@@ -146,6 +146,8 @@ strong { color: var(--ink); font-weight: 600; }
   text-transform: uppercase;
   color: var(--muted);
 }
+/* Acento coral (Arrecife), solo como punto decorativo */
+.eyebrow::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 9px 0.12em 0; border-radius: 50%; background: var(--arrecife); vertical-align: middle; }
 .frame .eyebrow, .card--dark .eyebrow { color: var(--on-dark-muted); }
 
 .lead { font-size: var(--fs-lg); line-height: 1.55; color: var(--muted); }
@@ -1695,46 +1697,3 @@ h4.svc__kicker { letter-spacing: 0; }
 /* Portada: título en azul con «te guardamos» en negro */
 .hero-v h1, .hero-v h1 .dim { color: var(--blue); }
 .hero-v h1 .hero-v__ink { color: var(--ink); }
-
-/* ==========================================================================
-   Ajustes de la auditoría (Impeccable), dentro del manual de marca
-   ========================================================================== */
-/* Contraste: el Océano queda para títulos grandes, logo y detalles; los textos
-   pequeños y los fondos con letra blanca pasan a Cielo (el manual permite
-   blanco sobre Cielo). */
-.eyebrow, .stage__card .eyebrow, .how__title, .resources__title, .allies-bar__label { color: var(--cielo); }
-.frame .eyebrow { color: #fff; }
-.nav-links a[aria-current="page"], .mobile-menu li a[aria-current="page"], .crumbs [aria-current] { color: var(--cielo); }
-.btn--dark { background: var(--cielo); }
-.btn--dark:hover { background: #213c84; }
-.frame, .frame--plain, .card--dark { background: var(--cielo); }
-a { color: var(--cielo); }
-
-/* Aseguradoras: fila quieta, sin cinta en movimiento */
-.allies-bar--static { display: block; }
-.allies-bar--static .logos__row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px clamp(22px, 1rem + 2vw, 44px); list-style: none; margin: 0; padding: 0; }
-
-/* Preguntas frecuentes: sin rayita lateral; la abierta lleva un fondo suave */
-.acc--num details[open]::before { content: none; }
-.acc--num details[open] { background: var(--blue-soft); }
-
-/* Sin tarjeta dentro de tarjeta: las secciones con foto van de borde a borde y la tarjeta blanca queda sola encima */
-.stage { margin: 0; border-radius: 0; -webkit-clip-path: inset(0); clip-path: inset(0); }
-
-/* Contraste: textos pequeños en Cielo; el Océano queda en títulos grandes */
-.bubble:not(.hero-chat--in):not(.bubble--in):not(.bubble--out), .lhero__bubble { background: var(--cielo); color: #fff; }
-.acc__n, .link, .footer-col__title, .btn--light { color: var(--cielo); }
-.accent, .history-card__quote .accent { color: var(--cielo); }
-h1 .accent, h2 .accent { color: var(--oceano); }
-
-/* Carrusel de seguros: en pantallas medianas y grandes caben tarjetas completas, con el mismo margen a ambos lados */
-@media (min-width: 760px) { .services .track { gap: 24px; } .services .track > li { width: calc((100% - 48px) / 3); } }
-@media (min-width: 1100px) { .services .track > li { width: calc((100% - 72px) / 4); } }
-
-.tab[aria-selected="true"] { background: var(--cielo); }
-.mini .link, .person a, .person a .icon, .channel__label { color: var(--cielo); }
-
-/* 10 aseguradoras en una cuadrícula pareja: 5 x 2 en computador, 3 o 2 por fila en celular */
-.allies-bar--static .logos__row { display: grid; grid-template-columns: repeat(2, 1fr); justify-items: center; gap: 22px 18px; }
-@media (min-width: 560px) { .allies-bar--static .logos__row { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 900px) { .allies-bar--static .logos__row { grid-template-columns: repeat(5, 1fr); gap: 26px 32px; } }
