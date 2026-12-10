@@ -1677,6 +1677,17 @@ h4.svc__kicker { letter-spacing: 0; }
 .hero-v h1, .hero-v h1 .dim { color: var(--blue); }
 .hero-v h1 .hero-v__ink { color: var(--ink); }
 
+/* Lema de la portada: entra línea por línea una sola vez. Con "reducir movimiento" se muestra quieto. */
+.lema__l { display: block; animation: lema-in 0.7s var(--ease-k) both; }
+.lema__l:nth-child(2) { animation-delay: 0.3s; }
+.lema__l:nth-child(3) { animation-delay: 0.6s; }
+.lema .hero-v__kw.hero-in { animation-delay: 0.9s; }
+@keyframes lema-in { from { opacity: 0; transform: translateY(0.45em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Bloque azul mientras llega una foto (sección Estudiantil) */
+.ins__media--brand { display: grid; place-items: center; background: radial-gradient(120% 90% at 30% 20%, #cfe2fc 0%, #418ef2 60%, #2f74d6 100%); }
+.ins__media--brand .seal--xl { width: clamp(120px, 22vw, 220px); height: auto; aspect-ratio: 1; }
+
 /* ---------- Botones con la letra de las pestañas «Para personas / Para empresas»;
    Roboto Mono queda solo en las etiquetas ---------- */
 .btn, .sol__cta { font-family: var(--font); font-weight: 600; font-size: var(--fs-sm); word-spacing: normal; letter-spacing: 0; }
