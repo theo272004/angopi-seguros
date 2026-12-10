@@ -1,114 +1,82 @@
 ---
-title: Contacto: cotiza tu seguro por WhatsApp | Angopi
-description: Escríbenos por WhatsApp, llámanos, agenda una cita virtual o visítanos en el Edificio River View de Barranquilla. Cotizar con Angopi no tiene costo.
+title: Contacto | Angopi, agencia de seguros en Barranquilla
+ogTitle: Hablemos, te guardamos la espalda | Angopi
+description: Escríbele a Angopi por WhatsApp, llámanos, agenda una cita virtual o visítanos en el Edificio River View, en Barranquilla. La asesoría es gratuita y sin compromiso.
 path: contacto/
 nav: contacto
 crumb: Contacto
+schema: home
+light: true
 ---
-<section class="frame page-hero" aria-labelledby="titulo">
-  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{root}}">Inicio</a></li><li aria-current="page">Contacto</li></ol></nav>
-  <h1 id="titulo"><span class="dim">Hablemos de lo que</span> quieres proteger.</h1>
-  <p class="lead">Escríbenos por WhatsApp, llámanos, agenda una cita virtual o visítanos en Barranquilla. Elige el canal que te quede más cómodo.</p>
-</section>
-
-<section class="section" aria-label="Canales de contacto y formulario">
-  <div class="container">
-    <div class="panel">
-      <div class="bento bento--3">
-        <div class="channels">
-          <a class="channel" href="{{wa:Hola Angopi, quiero hacer una consulta.}}" target="_blank" rel="noopener"><span class="icon-tile icon-tile--blue">{{icon:whatsapp}}</span><span><span class="channel__label">WhatsApp</span><span class="channel__value">{{site:phone1}}</span></span><span class="round-btn">{{icon:arrow-right:icon--sm}}</span></a>
-          <a class="channel" href="tel:{{site:phone2Raw}}"><span class="icon-tile">{{icon:phone}}</span><span><span class="channel__label">Teléfono</span><span class="channel__value">{{site:phone2}}</span></span><span class="round-btn">{{icon:arrow-right:icon--sm}}</span></a>
-          <a class="channel" href="mailto:{{site:email}}"><span class="icon-tile">{{icon:mail}}</span><span><span class="channel__label">Correo</span><span class="channel__value">{{site:email}}</span></span><span class="round-btn">{{icon:arrow-right:icon--sm}}</span></a>
-          <a class="channel" href="{{link:calendly}}" target="_blank" rel="noopener"><span class="icon-tile">{{icon:calendar}}</span><span><span class="channel__label">Cita virtual</span><span class="channel__value">Agenda con un asesor</span></span><span class="round-btn">{{icon:arrow-right:icon--sm}}</span></a>
-          <a class="channel" href="{{link:maps}}" target="_blank" rel="noopener"><span class="icon-tile">{{icon:pin}}</span><span><span class="channel__label">Oficina</span><span class="channel__value">Edificio River View, Of. 506</span></span><span class="round-btn">{{icon:arrow-right:icon--sm}}</span></a>
+<section class="frame lhero lhero--contact" aria-labelledby="titulo">
+  <div class="container lhero__grid">
+    <div class="lhero__copy">
+      <nav class="crumbs hero-in" aria-label="Ruta de navegación"><ol><li><a href="{{root}}">Inicio</a></li><li aria-current="page">Contacto</li></ol></nav>
+      <h1 id="titulo" class="hero-in"><span class="dim">Hablemos,</span><br> te guardamos la espalda.</h1>
+      <p class="lead hero-in">Escríbenos, llámanos, agenda una cita virtual o ven a visitarnos, como te quede más cómodo. La asesoría es gratuita y sin compromiso.</p>
+      <ul class="channels hero-in">
+        <li><a class="channel" href="{{wa:¡Hola! Me gustaría hablar con un asesor.}}" target="_blank" rel="noopener">{{seal:message}}<span><span class="channel__label">WhatsApp</span><span class="channel__value">{{site:phone1}}</span></span></a></li>
+        <li><a class="channel" href="tel:{{site:phone2Raw}}">{{seal:phone}}<span><span class="channel__label">Teléfono</span><span class="channel__value">{{site:phone2}}</span></span></a></li>
+        <li><a class="channel" href="mailto:{{site:email}}">{{seal:mail}}<span><span class="channel__label">Correo</span><span class="channel__value">{{site:email}}</span></span></a></li>
+        <li><a class="channel" href="{{link:calendly}}" target="_blank" rel="noopener">{{seal:calendar}}<span><span class="channel__label">Cita virtual</span><span class="channel__value">Agendar con un asesor</span></span></a></li>
+      </ul>
+    </div>
+    <div class="lhero__tool hero-in">
+      <form class="form form-card" data-whatsapp novalidate>
+        <div class="form-card__head">
+          <h2>Cuéntanos qué necesitas</h2>
+          <p>Al enviar, se abre WhatsApp con tu mensaje listo.</p>
         </div>
-
-        <div class="card span-2">
-          <h2 class="door-title mt-0">Cuéntanos qué necesitas</h2>
-          <p class="mt-1 muted">Al enviar, se abrirá WhatsApp con tu mensaje listo para que nos lo mandes.</p>
-          <form class="form mt-4" data-whatsapp novalidate>
-            <fieldset class="field choice-grid">
-              <legend>¿Qué quieres asegurar? <span class="req" aria-hidden="true">*</span></legend>
-              <label class="choice"><input type="radio" name="necesidad" value="Seguro de carro"><span>{{icon:car:icon--sm}}Carro</span></label>
-              <label class="choice"><input type="radio" name="necesidad" value="SOAT"><span>{{icon:id:icon--sm}}SOAT</span></label>
-              <label class="choice"><input type="radio" name="necesidad" value="Seguro de moto"><span>{{icon:bike:icon--sm}}Moto</span></label>
-              <label class="choice"><input type="radio" name="necesidad" value="Salud o vida"><span>{{icon:health:icon--sm}}Salud o vida</span></label>
-              <label class="choice"><input type="radio" name="necesidad" value="Hogar"><span>{{icon:home:icon--sm}}Hogar</span></label>
-              <label class="choice"><input type="radio" name="necesidad" value="Seguro de arrendamiento"><span>{{icon:key:icon--sm}}Arriendo</span></label>
-              <label class="choice"><input type="radio" name="necesidad" value="Seguros para empresa"><span>{{icon:building:icon--sm}}Empresa</span></label>
-              <label class="choice"><input type="radio" name="necesidad" value="Reportar un siniestro"><span>{{icon:alert:icon--sm}}Siniestro</span></label>
-              <label class="choice"><input type="radio" name="necesidad" value="Otro"><span>{{icon:plus:icon--sm}}Otro</span></label>
-              <p class="field__error" data-error-for="necesidad" role="alert"></p>
-            </fieldset>
-
-            <div class="form__row form__row--2">
-              <div class="field">
-                <label for="f-nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="f-nombre" name="nombre" type="text" autocomplete="name" required>
-                <p class="field__error" data-error-for="nombre" role="alert"></p>
-              </div>
-              <div class="field">
-                <label for="f-telefono">Celular o WhatsApp <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+57 300 000 0000" required>
-                <p class="field__error" data-error-for="telefono" role="alert"></p>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="f-ciudad">Ciudad</label>
-              <input class="input" id="f-ciudad" name="ciudad" type="text" autocomplete="address-level2">
-            </div>
-
-            <div class="field">
-              <label for="f-mensaje">Cuéntanos un poco más</label>
-              <textarea class="textarea" id="f-mensaje" name="mensaje" placeholder="Por ejemplo: modelo y año del carro, tipo de inmueble, actividad de tu empresa…"></textarea>
-            </div>
-
-            <div class="field">
-              <label class="consent">
-                <input type="checkbox" name="autorizacion" value="si" required>
-                <span>Autorizo a Agencia de Seguros Angopi Ltda. a tratar mis datos personales para atender mi solicitud, según la <a href="{{root}}politica-de-datos/">política de tratamiento de datos</a>.</span>
-              </label>
-              <p class="field__error" data-error-for="autorizacion" role="alert"></p>
-            </div>
-
-            <button class="btn btn--dark btn--block" type="submit">{{icon:whatsapp}}Enviar por WhatsApp</button>
-            <p class="field__hint" data-status aria-live="polite"></p>
-          </form>
+        <fieldset class="field choice-grid">
+          <legend>¿Qué quieres proteger?</legend>
+          <label class="choice"><input type="radio" name="necesidad" value="Mi carro o moto"><span>Carro o moto</span></label>
+          <label class="choice"><input type="radio" name="necesidad" value="Mi vida o mi salud"><span>Vida o salud</span></label>
+          <label class="choice"><input type="radio" name="necesidad" value="Mi hogar"><span>Hogar</span></label>
+          <label class="choice"><input type="radio" name="necesidad" value="Un arriendo"><span>Arriendo</span></label>
+          <label class="choice"><input type="radio" name="necesidad" value="Mi empresa"><span>Empresa</span></label>
+          <label class="choice"><input type="radio" name="necesidad" value="Otra cosa"><span>Otra cosa</span></label>
+          <p class="field__error" data-error-for="necesidad"></p>
+        </fieldset>
+        <div class="form__row form__row--2">
+          <div class="field"><label for="nombre">Nombre</label><input class="input" id="nombre" name="nombre" type="text" autocomplete="name"><p class="field__error" data-error-for="nombre"></p></div>
+          <div class="field"><label for="telefono">Celular o WhatsApp</label><input class="input" id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+57"><p class="field__error" data-error-for="telefono"></p></div>
         </div>
-      </div>
+        <div class="field"><label for="mensaje">Mensaje (si quieres contarnos algo más)</label><textarea class="textarea" id="mensaje" name="mensaje" rows="3"></textarea></div>
+        <label class="consent"><input type="checkbox" name="autorizacion"><span>Autorizo a Agencia de Seguros Angopi Ltda. a tratar mis datos personales para atender mi solicitud, según la <a href="{{root}}politica-de-datos/">política de tratamiento de datos</a>.</span></label>
+        <p class="field__error" data-error-for="autorizacion"></p>
+        <button class="btn btn--dark btn--block" type="submit">{{icon:whatsapp}}Enviar por WhatsApp</button>
+        <p class="form-card__status" data-status role="status"></p>
+      </form>
     </div>
   </div>
 </section>
 
-<section class="section section--flush-top" aria-labelledby="mapa-titulo">
-  <div class="container">
-    <div class="panel">
-      <div class="bento bento--3">
-        <div class="card">
-          <span class="icon-tile">{{icon:pin}}</span>
-          <h2 id="mapa-titulo" class="door-title">Edificio River View, Barranquilla.</h2>
-          <p>Carrera 64B # 85 – 150, Oficina 506.</p>
-          <div class="product__actions">
-            <a class="btn btn--dark btn--sm" href="{{link:maps}}" target="_blank" rel="noopener">Abrir en Google Maps</a>
-          </div>
-        </div>
-        <div class="card card--media span-2">
-          <div class="map"><iframe src="{{link:mapsEmbed}}" title="Mapa de la oficina de Angopi en el Edificio River View, Barranquilla" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-        </div>
+<section class="section" id="como-llegar" aria-labelledby="llegar-t">
+  <div class="container grid-2 grid-2--center">
+    <div class="reveal">
+      <p class="eyebrow">Cómo llegar</p>
+      <h2 id="llegar-t"><span class="dim">Nos encantará</span> recibirte en la oficina.</h2>
+      <address class="visit">Carrera 64B # 85 – 150, Oficina 506<br>Edificio River View, Barranquilla, Colombia</address>
+      <div class="btn-row btn-row--stack">
+        <a class="btn btn--dark" href="{{link:maps}}" target="_blank" rel="noopener">{{icon:pin:icon--sm}}Abrir en Google Maps</a>
       </div>
     </div>
+    <div class="map reveal"><iframe src="{{link:mapsEmbed}}" title="Mapa de la oficina de Angopi en el Edificio River View, Barranquilla" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
 </section>
 
-<section class="section section--flush-top" aria-labelledby="directo-titulo">
+<section class="section section--flush-top" id="asesores" aria-labelledby="asesores-t">
   <div class="container">
-    <div class="head">
+    <div class="head reveal">
       <p class="eyebrow">Contacto directo</p>
-      <h2 id="directo-titulo"><span class="dim">¿Ya tienes un asesor?</span> Escríbele directamente.</h2>
+      <h2 id="asesores-t"><span class="dim">¿Ya tienes un asesor?</span> Escríbele directamente.</h2>
     </div>
-    <div class="panel">
-      {{partial:team}}
-    </div>
+    <ul class="direct reveal">
+      <li><a href="mailto:gerencia@angopi.co"><strong>Andrés González</strong><span>gerencia@angopi.co</span></a></li>
+      <li><a href="mailto:comercial@angopi.co"><strong>David González</strong><span>comercial@angopi.co</span></a></li>
+      <li><a href="mailto:asistente@angopi.co"><strong>Esmeralda Ballestas</strong><span>asistente@angopi.co</span></a></li>
+      <li><a href="mailto:tecnico@angopi.co"><strong>Joselyn Navas</strong><span>tecnico@angopi.co</span></a></li>
+      <li><a href="mailto:ventas@angopi.co"><strong>Paola Peñaranda</strong><span>ventas@angopi.co</span></a></li>
+    </ul>
   </div>
 </section>
