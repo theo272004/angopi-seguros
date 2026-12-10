@@ -146,8 +146,6 @@ strong { color: var(--ink); font-weight: 600; }
   text-transform: uppercase;
   color: var(--muted);
 }
-/* Acento coral (Arrecife), solo como punto decorativo */
-.eyebrow::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 9px 0.12em 0; border-radius: 50%; background: var(--arrecife); vertical-align: middle; }
 .frame .eyebrow, .card--dark .eyebrow { color: var(--on-dark-muted); }
 
 .lead { font-size: var(--fs-lg); line-height: 1.55; color: var(--muted); }
