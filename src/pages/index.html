@@ -17,7 +17,7 @@ light: true
   </div>
   <div class="container hero-v__inner">
     <div class="hero-v__copy">
-      <h1 id="hero-titulo" class="lema"><span class="lema__l">En Angopi</span> <span class="lema__l hero-v__ink">te guardamos</span> <span class="lema__l">la espalda</span> <span class="hero-v__kw hero-in">Agencia de seguros en Barranquilla</span></h1>
+      <h1 id="hero-titulo" class="hero-in">En Angopi<br> <span class="hero-v__ink">te guardamos</span><br> la espalda <span class="hero-v__kw">Agencia de seguros en Barranquilla</span></h1>
       <p class="lead hero-in">Te ayudamos a cuidar a tu familia, tu hogar y tu empresa con un plan que se ajuste a tu vida y a tu presupuesto.</p>
       <div class="btn-row btn-row--stack hero-in">
         <a class="btn btn--dark" href="#seguros">Ver nuestros seguros{{icon:arrow-right:icon--sm}}</a>
@@ -28,15 +28,21 @@ light: true
   </div>
 </section>
 
-<!-- Aliados: franja que entra desde abajo, a mitad entre la portada y la sección siguiente, con los 10 logos quietos y visibles a la vez -->
-<div class="allies-bar allies-bar--static" role="region" aria-label="Aseguradoras aliadas">
-  {{partial:insurers}}
+<!-- Aliados: franja que entra desde abajo, a mitad entre la portada y la sección siguiente, con los logos en movimiento -->
+<div class="allies-bar" role="region" aria-label="Aseguradoras aliadas">
+  <div class="marquee">
+    <div class="marquee__track">
+      {{partial:insurers}}
+      <div aria-hidden="true">{{partial:insurers}}</div>
+    </div>
+  </div>
 </div>
 
 <!-- 03 · Seguros y soluciones: todos los servicios, justo después de la portada -->
 <section class="section services" id="seguros" aria-labelledby="seguros-titulo">
   <div class="container">
     <div class="head reveal">
+      <p class="eyebrow">Seguros y soluciones</p>
       <h2 id="seguros-titulo"><span class="dim">Un seguro</span> para cada momento.</h2>
       <p>Hacemos un análisis detallado para que elijas el seguro más adecuado. Cotizar con nosotros es gratis.</p>
     </div>
@@ -87,6 +93,7 @@ light: true
   <div class="stage__media" aria-hidden="true">{{photo:campo|Una familia camina al atardecer con su hija de la mano|100vw|width="2400" height="1600" loading="lazy"}}</div>
   <div class="container">
     <div class="stage__card reveal">
+      <p class="eyebrow">Somos Angopi</p>
       <h2 id="respaldo-titulo" class="manifesto" data-manifesto data-accent="Te damos">Desde 1955 cuidamos a familias como la tuya en Barranquilla y sus alrededores. Te damos la bienvenida al club de los que duermen tranquilos.</h2>
       <ul class="facts">
         <li><span class="facts__num" data-count="10">10</span><span class="facts__txt"><strong>Respaldo</strong>aseguradoras aliadas</span></li>
@@ -141,6 +148,7 @@ light: true
   <div class="stage__media" aria-hidden="true">{{photo:historia|Una familia abrazada mira por la ventana de su nuevo hogar|100vw|width="3200" height="1281" loading="lazy"}}</div>
   <div class="container">
     <div class="stage__card history-card reveal">
+      <p class="eyebrow">Nuestra historia</p>
       <h2 id="historia-titulo"><span class="dim">Más de 70 años</span> guardándole la espalda a nuestros clientes.</h2>
       <ol class="timeline">
         <li><span class="timeline__when">Mediados del siglo XX</span><p>En Magangué, Andrés González Roldán se vincula como agente de Colseguros, hoy Allianz Seguros.</p></li>
@@ -170,6 +178,7 @@ light: true
 <section class="section section--flush-top" id="recursos" aria-labelledby="recursos-titulo">
   <div class="container grid-2 grid-2--wide-right">
     <div class="head reveal">
+      <p class="eyebrow">Recursos y gestiones</p>
       <h2 id="recursos-titulo"><span class="dim">Si te queda más fácil,</span> compra tu SOAT o cotiza en línea.</h2>
       <p>Aquí encuentras las pólizas que puedes adquirir en línea, los formularios para cotizar y los formatos que puedas necesitar.</p>
     </div>
@@ -186,7 +195,7 @@ light: true
       <ul class="list list--plain">
         <li><a href="{{link:formHogar}}" target="_blank" rel="noopener"><span><span class="list__title">Cotización de hogar</span></span><span class="round-btn">{{icon:external:icon--sm}}</span></a></li>
         <li><a href="{{link:formVida}}" target="_blank" rel="noopener"><span><span class="list__title">Cotización de vida</span></span><span class="round-btn">{{icon:external:icon--sm}}</span></a></li>
-        <li><a href="{{wa:¡Hola! Tengo una pyme y me gustaría cotizar un seguro para mi negocio.}}" target="_blank" rel="noopener"><span><span class="list__title">Cotización para pymes</span><span class="list__desc">Por WhatsApp</span></span><span class="round-btn">{{icon:whatsapp:icon--sm}}</span></a></li>
+        <li><a href="{{link:formPyme}}" target="_blank" rel="noopener"><span><span class="list__title">Cotización para pymes</span></span><span class="round-btn">{{icon:external:icon--sm}}</span></a></li>
       </ul>
       <h3 class="resources__title">Formatos y tarifas</h3>
       <ul class="list list--plain list--download">
@@ -201,6 +210,7 @@ light: true
 <!-- 09 · Contacto y cierre -->
 <section class="frame cta" id="contacto" aria-labelledby="contacto-titulo">
   <div class="reveal">
+    <p class="eyebrow">Estamos para ayudarte</p>
     <h2 id="contacto-titulo" class="cta__title"><span class="cta__line">Hablemos,</span> <span class="cta__line dim">te guardamos la espalda.</span></h2>
     <p>Escríbenos cuando quieras y con gusto te respondemos. La asesoría es gratuita y sin compromiso.</p>
     <div class="btn-row btn-row--stack">
