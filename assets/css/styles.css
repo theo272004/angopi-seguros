@@ -1702,51 +1702,41 @@ h4.svc__kicker { letter-spacing: 0; }
 .hero-chat--out.hero-in { animation: rise 0.9s var(--ease-k) 1.5s both, chat-float 4.5s ease-in-out 2.4s infinite; }
 @media (prefers-reduced-motion: reduce) { .hero-chat.hero-in { animation: none; } }
 
-/* ---------- Atajos a cada seguro (Personas y Empresas): con su ícono, sombra y
-   relieve para que se note que se pueden tocar ---------- */
-.jump { gap: 10px; margin-top: 28px; }
-.jump .chip {
-  min-height: 46px; padding: 0 18px 0 6px; gap: 10px;
-  background: #fff; border: 1px solid color-mix(in srgb, var(--blue) 28%, #fff);
-  font-weight: 600; color: var(--ink);
-  box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--blue) 70%, transparent), 0 1px 2px rgba(10, 10, 12, 0.05);
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
-}
-.chip__ico {
-  display: inline-grid; place-items: center; flex: none;
-  width: 34px; height: 34px; border-radius: 50%;
-  background: color-mix(in srgb, var(--blue) 13%, #fff); color: var(--blue);
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
-}
-.chip__ico .icon { width: 18px; height: 18px; color: inherit; }
-.jump .chip:hover, .jump .chip:focus-visible {
-  transform: translateY(-3px);
-  background: var(--blue); border-color: var(--blue); color: #fff;
-  box-shadow: 0 16px 28px -14px color-mix(in srgb, var(--blue) 85%, transparent);
-}
-.jump .chip:hover .chip__ico, .jump .chip:focus-visible .chip__ico { background: #fff; color: var(--blue); }
-.jump .chip:active { transform: translateY(-1px); }
-/* Entran uno tras otro, con un pequeño rebote, para llamar la mirada */
-@keyframes chip-pop { from { opacity: 0; transform: translateY(14px) scale(0.92); } to { opacity: 1; transform: none; } }
-.jump.hero-in { animation: none; }
-.jump li { animation: chip-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(0.55s + var(--i, 0) * 0.06s); }
-.jump li:nth-child(1) { --i: 0; } .jump li:nth-child(2) { --i: 1; } .jump li:nth-child(3) { --i: 2; } .jump li:nth-child(4) { --i: 3; }
-.jump li:nth-child(5) { --i: 4; } .jump li:nth-child(6) { --i: 5; } .jump li:nth-child(7) { --i: 6; } .jump li:nth-child(8) { --i: 7; }
-.jump li:nth-child(9) { --i: 8; } .jump li:nth-child(10) { --i: 9; } .jump li:nth-child(11) { --i: 10; }
-
 /* ---------- Todas las burbujas de comentario flotan como las del chat de la portada ---------- */
 .lhero__bubble, .why__bubble { animation: chat-float 4.5s ease-in-out 1.6s infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .jump li, .lhero__bubble, .why__bubble { animation: none; }
-  .jump .chip:hover, .jump .chip:focus-visible { transform: none; }
+  .lhero__bubble, .why__bubble { animation: none; }
 }
 
-/* ---------- Atajos en cuadrícula pareja: todos del mismo ancho y alineados ---------- */
-.jump { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; max-width: 640px; }
-.jump li { display: flex; }
-.jump .chip {
-  width: 100%; min-height: 52px; padding: 8px 12px 8px 8px;
-  border-radius: 14px; line-height: 1.2; white-space: normal;
+/* ---------- Atajos a cada seguro (Personas y Empresas): franja blanca debajo de
+   la portada, todos en una sola fila, ícono arriba y nombre abajo ---------- */
+.lhero { flex-direction: column; justify-content: center; align-items: stretch; }
+.jump-bar {
+  width: min(calc(100% - 2 * var(--gutter)), var(--container)); max-width: none;
+  margin: clamp(28px, 1.5rem + 1.5vw, 48px) auto 0; padding: 8px;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff;
 }
-@media (max-width: 559px) { .jump { grid-template-columns: repeat(2, 1fr); } }
+.jump {
+  display: flex; flex-wrap: nowrap; gap: 4px; margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.jump::-webkit-scrollbar { display: none; }
+.jump li { flex: 1 1 0; min-width: 90px; display: flex; }
+.jump .chip {
+  flex-direction: column; justify-content: flex-start; gap: 10px;
+  width: 100%; min-height: 0; padding: 14px 6px 12px;
+  border: 0; border-radius: 14px; background: transparent; box-shadow: none;
+  font-size: 0.8125rem; font-weight: 600; line-height: 1.2; text-align: center; color: var(--ink);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.chip__ico {
+  display: inline-grid; place-items: center; flex: none;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: color-mix(in srgb, var(--blue) 12%, #fff); color: var(--blue);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.chip__ico .icon { width: 22px; height: 22px; color: inherit; }
+.jump .chip:hover, .jump .chip:focus-visible { background: color-mix(in srgb, var(--blue) 7%, #fff); color: var(--blue); }
+.jump .chip:hover .chip__ico, .jump .chip:focus-visible .chip__ico { background: var(--blue); color: #fff; transform: translateY(-2px); }
+@media (max-width: 559px) { .jump li { flex: 0 0 84px; min-width: 0; } .jump-bar { padding: 6px; } }
