@@ -1741,3 +1741,12 @@ h4.svc__kicker { letter-spacing: 0; }
   .jump li, .lhero__bubble, .why__bubble { animation: none; }
   .jump .chip:hover, .jump .chip:focus-visible { transform: none; }
 }
+
+/* ---------- Atajos en cuadrícula pareja: todos del mismo ancho y alineados ---------- */
+.jump { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; max-width: 640px; }
+.jump li { display: flex; }
+.jump .chip {
+  width: 100%; min-height: 52px; padding: 8px 12px 8px 8px;
+  border-radius: 14px; line-height: 1.2; white-space: normal;
+}
+@media (max-width: 559px) { .jump { grid-template-columns: repeat(2, 1fr); } }
