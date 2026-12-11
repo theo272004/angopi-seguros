@@ -1734,7 +1734,7 @@ h4.svc__kicker { letter-spacing: 0; }
 .jump-bar .chip .seal { width: 52px; height: 52px; box-shadow: none; }
 .jump-bar .chip .seal svg { width: 84%; height: 84%; }
 .jump-bar .chip:hover, .jump-bar .chip:focus-visible {
-  background: #fff; border-color: var(--blue); color: var(--blue);
+  background: var(--blue); border-color: var(--blue); color: #fff;
 }
 .jump-bar .chip .seal { transition: transform 0.2s var(--ease); }
 .jump-bar .chip:hover .seal, .jump-bar .chip:focus-visible .seal { transform: scale(1.08); }
