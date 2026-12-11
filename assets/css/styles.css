@@ -1710,33 +1710,33 @@ h4.svc__kicker { letter-spacing: 0; }
 }
 
 /* ---------- Atajos a cada seguro (Personas y Empresas): franja blanca debajo de
-   la portada, todos en una sola fila, ícono arriba y nombre abajo ---------- */
+   la portada, una sola fila de botones con el sello de cada seguro ---------- */
 .lhero { flex-direction: column; justify-content: center; align-items: stretch; }
 .jump-bar {
   width: min(calc(100% - 2 * var(--gutter)), var(--container)); max-width: none;
-  margin: clamp(28px, 1.5rem + 1.5vw, 48px) auto 0; padding: 8px;
+  margin: clamp(28px, 1.5rem + 1.5vw, 48px) auto 0; padding: 10px;
   border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff;
 }
-.jump {
-  display: flex; flex-wrap: nowrap; gap: 4px; margin: 0; padding: 0; list-style: none;
+.jump-bar .jump {
+  display: flex; flex-wrap: nowrap; gap: 8px; margin: 0; padding: 0; list-style: none;
   overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
-.jump::-webkit-scrollbar { display: none; }
-.jump li { flex: 1 1 0; min-width: 90px; display: flex; }
-.jump .chip {
-  flex-direction: column; justify-content: flex-start; gap: 10px;
-  width: 100%; min-height: 0; padding: 14px 6px 12px;
-  border: 0; border-radius: 14px; background: transparent; box-shadow: none;
+.jump-bar .jump::-webkit-scrollbar { display: none; }
+.jump-bar .jump li { flex: 1 1 0; min-width: 96px; display: flex; margin: 0; }
+.jump-bar .chip {
+  flex-direction: column; justify-content: center; align-items: center; gap: 10px;
+  width: 100%; min-height: 0; padding: 16px 8px;
+  border: 1px solid color-mix(in srgb, var(--blue) 16%, #fff); border-radius: 16px;
+  background: color-mix(in srgb, var(--blue) 5%, #fff); box-shadow: none;
   font-size: 0.8125rem; font-weight: 600; line-height: 1.2; text-align: center; color: var(--ink);
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
 }
-.chip__ico {
-  display: inline-grid; place-items: center; flex: none;
-  width: 46px; height: 46px; border-radius: 50%;
-  background: color-mix(in srgb, var(--blue) 12%, #fff); color: var(--blue);
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+.jump-bar .chip .seal { width: 52px; height: 52px; box-shadow: none; }
+.jump-bar .chip .seal svg { width: 84%; height: 84%; }
+.jump-bar .chip:hover, .jump-bar .chip:focus-visible {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--blue) 12%, #fff); border-color: var(--blue); color: var(--blue);
 }
-.chip__ico .icon { width: 22px; height: 22px; color: inherit; }
-.jump .chip:hover, .jump .chip:focus-visible { background: color-mix(in srgb, var(--blue) 7%, #fff); color: var(--blue); }
-.jump .chip:hover .chip__ico, .jump .chip:focus-visible .chip__ico { background: var(--blue); color: #fff; transform: translateY(-2px); }
-@media (max-width: 559px) { .jump li { flex: 0 0 84px; min-width: 0; } .jump-bar { padding: 6px; } }
+.jump-bar .chip:active { transform: none; }
+@media (max-width: 559px) { .jump-bar .jump li { flex: 0 0 92px; min-width: 0; } .jump-bar { padding: 8px; } }
+@media (prefers-reduced-motion: reduce) { .jump-bar .chip:hover, .jump-bar .chip:focus-visible { transform: none; } }
