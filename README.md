@@ -12,7 +12,7 @@ Cinco páginas con el mismo menú:
 - **Personas (`/personas/`):** auto, moto, SOAT, vida, salud, hogar, viaje, mascotas, bicicletas y otros seguros.
 - **Empresas (`/empresas/`):** responsabilidad civil, cumplimiento, daños y lucro, transporte, montaje y construcción, beneficios a empleados y profesionales independientes.
 - **Arrendamiento (`/arrendamiento/`):** abre con el cotizador de SURA (Arriendy) y el código de asesor de Angopi.
-- **Contacto (`/contacto/`):** canales, formulario que abre WhatsApp, mapa y correos de cada asesor.
+- **Contacto (`/contacto/`):** canales, formulario que abre WhatsApp y correos de cada asesor.
 
 - **Textos:** salen de fuentes reales de Angopi: angopi.co, su LinkedIn, su Instagram, su Linktree y el correo de bienvenida.
 - **Color:** un solo azul, el del logo (`#418EF2`), con negro, grises y blanco.

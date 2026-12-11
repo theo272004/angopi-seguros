@@ -724,7 +724,7 @@ body.nav-open .nav-shell .menu-toggle { background: var(--brand-800) !important;
 .site-footer { padding: clamp(3.5rem, 2.5rem + 3vw, 5rem) 0 28px; font-size: var(--fs-sm); color: var(--muted); }
 .footer-grid { display: grid; gap: 36px; }
 @media (min-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 48px; } }
+@media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1.2fr; gap: 48px; } }
 .footer-brand img { width: 116px; }
 .footer-brand p { margin-top: 18px; max-width: 34ch; }
 .footer-brand .footer-claim { color: var(--ink); font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.03em; }

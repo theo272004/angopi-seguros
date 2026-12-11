@@ -23,7 +23,6 @@ const SITE = {
   phone2: '+57 300 202 2101',
   phone2Raw: '+573002022101',
   email: 'info@angopi.co',
-  address: 'Carrera 64B # 85 – 150, Of. 506, Edificio River View',
   city: 'Barranquilla',
   region: 'Atlántico',
 };
@@ -54,8 +53,6 @@ const LINKS = {
   linkedin: 'https://co.linkedin.com/company/agencia-de-seguros-angopi-ltda',
   youtube: 'https://www.youtube.com/channel/UCFu8ceEwrFtgullOjb4gHsA',
   // Ubicación exacta de la oficina, tomada del mapa de Google de Angopi. Por nombre, Google mostraba otra empresa.
-  maps: 'https://www.google.com/maps/search/?api=1&query=11.0145337%2C-74.8137678',
-  mapsEmbed: 'https://www.google.com/maps?q=11.0145337,-74.8137678&z=17&output=embed',
 };
 
 // El mismo menú en todas las páginas. Nosotros y Recursos viven en la home.
@@ -297,7 +294,6 @@ function agencySchema() {
     email: SITE.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: SITE.address,
       addressLocality: SITE.city,
       addressRegion: SITE.region,
       addressCountry: 'CO',
@@ -323,7 +319,7 @@ function serviceSchema(meta) {
       name: SITE.legalName,
       telephone: SITE.phone1Raw,
       url: SITE.url,
-      address: { '@type': 'PostalAddress', streetAddress: SITE.address, addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'CO' },
+      address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'CO' },
     },
   };
 }
@@ -464,13 +460,6 @@ ${body}
             <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
             <li><a href="${LINKS.calendly}" target="_blank" rel="noopener">Cita virtual con un asesor</a></li>
           </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-col__title">Visítanos</p>
-          <address>
-            <a href="${LINKS.maps}" target="_blank" rel="noopener">Carrera 64B # 85 – 150, Of. 506<br>Edificio River View, Barranquilla</a>
-            <a href="${LINKS.maps}" target="_blank" rel="noopener">Cómo llegar</a>
-          </address>
         </div>
       </div>
       <div class="footer-bottom">
