@@ -1740,3 +1740,4 @@ h4.svc__kicker { letter-spacing: 0; }
 .jump-bar .chip:hover .seal, .jump-bar .chip:focus-visible .seal { transform: scale(1.08); }
 @media (max-width: 559px) { .jump-bar .jump li { flex: 0 0 92px; min-width: 0; } .jump-bar { padding: 8px; } }
 @media (prefers-reduced-motion: reduce) { .jump-bar .chip:hover .seal, .jump-bar .chip:focus-visible .seal { transform: none; } }
+.jump-bar__title { margin: 8px 0 12px 8px; font-size: 0.6875rem; }
