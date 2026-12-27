@@ -564,6 +564,12 @@
     },
   };
 
+  // Lleva al campo por corregir y lo centra, para que el menú fijo no lo tape
+  function irA(el) {
+    el.focus({ preventScroll: true });
+    (el.closest('.field, .consent') || el).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   function crearRevisor(form) {
     var cajas = Array.prototype.slice.call(form.querySelectorAll('[data-k]'));
     var estado = form.querySelector('[data-status]');
@@ -738,7 +744,7 @@
 
     function validate(i) {
       var first = revisor.revisarTodo(steps[i]);
-      if (first) { first.focus(); status.textContent = 'Revisa los campos marcados.'; return false; }
+      if (first) { irA(first); status.textContent = 'Revisa los campos marcados.'; return false; }
       status.textContent = '';
       return true;
     }
@@ -826,7 +832,7 @@
       var firstInvalid = revisor.revisarTodo(form);
 
       if (firstInvalid) {
-        firstInvalid.focus();
+        irA(firstInvalid);
         if (status) status.textContent = 'Revisa los campos marcados.';
         return;
       }

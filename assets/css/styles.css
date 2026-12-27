@@ -675,8 +675,8 @@ body.nav-open .nav-shell .menu-toggle { background: var(--brand-800) !important;
 .field__error { font-size: var(--fs-xs); font-weight: 500; color: var(--error); }
 .field__error:empty { display: none; }
 .field__error.is-pista { color: var(--muted); }
-/* Al saltar a un campo con error, que el menú fijo no lo tape */
-.input, .textarea, .choice input, .consent input, .cotizador { scroll-margin-top: 130px; }
+/* Al cambiar de paso, que el menú fijo no tape el formulario */
+.cotizador { scroll-margin-top: 130px; }
 .field[hidden], [data-sensibles][hidden] { display: none; }
 .opc { font-weight: 400; color: var(--muted); }
 .textarea[aria-invalid="true"] { border-color: var(--error); }
