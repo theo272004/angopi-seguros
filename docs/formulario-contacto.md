@@ -54,3 +54,12 @@ Con Analytics activo, cada clic hacia SURA, Agente Motor, los formularios de Goo
 - No se guarda nada sin la casilla de autorización. Los datos de salud tienen su propia casilla.
 - Protección: campo trampa para robots, un envío por celular por minuto y tope de tamaño.
 - **Archivos:** el sitio no recibe archivos (cédula, RUT, Cámara de Comercio, estados financieros). El asesor los pide por un canal seguro después del primer contacto.
+
+### Revisión y preguntas condicionales
+Todos los formularios usan el mismo revisor (`crearRevisor` en `assets/js/main.js`): orienta mientras se escribe y avisa al salir del campo.
+
+- `"rule"`: qué se revisa. Opciones: `celular`, `correo`, `nombre`, `minimo`, `texto` (ciudad), `direccion`, `documento`, `nacimiento`, `placa`, `anio`, `dinero`, `numero`, `entero`. Las numéricas usan `"min"` y `"max"`.
+- `"showIf": {"k": "tipo_inmueble", "in": ["Apartamento"]}`: la pregunta solo sale con esa respuesta. Sin `"in"`, sale cuando la otra pregunta tiene cualquier respuesta. Lo que no aplica no se envía.
+- `"sensitiveFields"`: si se llena alguno, se pide la casilla de datos sensibles.
+- La etiqueta (`"label"`) es la columna en la hoja: no se puede repetir dentro de un formulario, y cambiarla crea una columna nueva.
+- El celular se envía solo con números: el script de la hoja rechaza lo que empieza con «+».

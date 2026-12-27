@@ -24,6 +24,7 @@
       "fields": [
         {
           "k": "nombre",
+          "rule": "nombre",
           "label": "Nombre completo",
           "type": "text",
           "required": true,
@@ -31,14 +32,16 @@
         },
         {
           "k": "celular",
+          "rule": "celular",
           "label": "Celular o WhatsApp",
           "type": "tel",
           "required": true,
           "autocomplete": "tel",
-          "placeholder": "+57"
+          "placeholder": "Ejemplo: 300 123 4567"
         },
         {
           "k": "correo",
+          "rule": "correo",
           "label": "Correo electrónico",
           "type": "email",
           "required": true,
@@ -58,6 +61,7 @@
         },
         {
           "k": "documento",
+          "rule": "documento",
           "label": "Número de identificación",
           "type": "text",
           "inputmode": "text",
@@ -65,18 +69,21 @@
         },
         {
           "k": "nacimiento",
+          "rule": "nacimiento",
           "label": "Fecha de nacimiento",
           "type": "date",
           "autocomplete": "bday"
         },
         {
           "k": "direccion",
+          "rule": "direccion",
           "label": "Dirección de residencia",
           "type": "text",
           "autocomplete": "street-address"
         },
         {
           "k": "ciudad",
+          "rule": "texto",
           "label": "Ciudad",
           "type": "text",
           "autocomplete": "address-level2"
@@ -94,6 +101,7 @@
         },
         {
           "k": "ingresos",
+          "rule": "dinero",
           "label": "Ingresos aproximados mensuales",
           "type": "text",
           "inputmode": "numeric",
@@ -108,5 +116,6 @@
       ]
     }
   ],
-  "sensitiveNote": "Entiendo que la EPS y mi plan de salud son datos sensibles, que responderlos es opcional y que los usarán solo para cotizar mi seguro."
+  "sensitiveFields": ["eps"],
+  "sensitiveNote": "Entiendo que la EPS es un dato sensible, que responderla es opcional y que la usarán solo para cotizar mi seguro."
 }

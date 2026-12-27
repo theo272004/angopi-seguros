@@ -24,6 +24,7 @@
       "fields": [
         {
           "k": "nombre",
+          "rule": "nombre",
           "label": "Nombre completo",
           "type": "text",
           "required": true,
@@ -31,14 +32,16 @@
         },
         {
           "k": "celular",
+          "rule": "celular",
           "label": "Celular o WhatsApp",
           "type": "tel",
           "required": true,
           "autocomplete": "tel",
-          "placeholder": "+57"
+          "placeholder": "Ejemplo: 300 123 4567"
         },
         {
           "k": "correo",
+          "rule": "correo",
           "label": "Correo electrónico",
           "type": "email",
           "required": true,
@@ -58,6 +61,7 @@
         },
         {
           "k": "documento",
+          "rule": "documento",
           "label": "Número de identificación",
           "type": "text",
           "inputmode": "text",
@@ -65,6 +69,7 @@
         },
         {
           "k": "nacimiento",
+          "rule": "nacimiento",
           "label": "Fecha de nacimiento",
           "type": "date",
           "autocomplete": "bday"
@@ -87,12 +92,19 @@
           ]
         },
         {
+          "k": "parentesco_otro",
+          "showIf": {"k":"parentesco","in":["Otro"]},
+          "label": "¿Cuál es el parentesco?",
+          "type": "text"
+        },
+        {
           "k": "profesion",
           "label": "Profesión y ocupación",
           "type": "text"
         },
         {
           "k": "ingresos",
+          "rule": "dinero",
           "label": "Ingresos aproximados mensuales",
           "type": "text",
           "inputmode": "numeric",
@@ -100,12 +112,14 @@
         },
         {
           "k": "direccion",
+          "rule": "direccion",
           "label": "Dirección de residencia",
           "type": "text",
           "autocomplete": "street-address"
         },
         {
           "k": "ciudad",
+          "rule": "texto",
           "label": "Ciudad",
           "type": "text",
           "autocomplete": "address-level2"
@@ -118,12 +132,13 @@
       "fields": [
         {
           "k": "est_nombre",
+          "rule": "nombre",
           "label": "Nombre del estudiante",
           "type": "text"
         },
         {
           "k": "est_tipo_id",
-          "label": "Tipo de identificación",
+          "label": "Tipo de identificación del estudiante",
           "type": "select",
           "options": [
             "Registro civil",
@@ -134,12 +149,14 @@
         },
         {
           "k": "est_documento",
+          "rule": "documento",
           "label": "Número de identificación del estudiante",
           "type": "text",
           "inputmode": "text"
         },
         {
           "k": "est_nacimiento",
+          "rule": "nacimiento",
           "label": "Fecha de nacimiento del estudiante",
           "type": "date"
         },
@@ -153,5 +170,6 @@
       ]
     }
   ],
+  "sensitiveFields": ["est_nombre","est_tipo_id","est_documento","est_nacimiento","est_otros"],
   "sensitiveNote": "Declaro que soy el padre, la madre o el representante legal del menor, o que cuento con su autorización, y autorizo el tratamiento de sus datos para cotizar este seguro, teniendo en cuenta el interés superior del menor."
 }

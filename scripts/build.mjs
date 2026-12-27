@@ -560,8 +560,16 @@ function formField(f) {
   const reqAttr = f.required ? ' data-req="1"' : '';
   const hint = f.hint ? `<p class="field__hint" id="${id}-h">${esc(f.hint)}</p>` : '';
   const err = `<p class="field__error" data-error-for="${f.k}"></p>`;
-  const wrapAttrs = `data-k="${f.k}" data-label="${esc(f.label)}"${reqAttr}`;
-  const lab = esc(f.label) + (f.required ? ' <span class="req" aria-hidden="true">*</span>' : '');
+  const attrs = [
+    f.rule ? ` data-rule="${f.rule}"` : '',
+    f.min != null ? ` data-min="${f.min}"` : '',
+    f.max != null ? ` data-max="${f.max}"` : '',
+    // showIf: la pregunta solo aparece si otra(s) tiene(n) uno de esos valores (o cualquier valor, sin «in»)
+    f.showIf ? ` data-si="${f.showIf.k}"${f.showIf.in ? ` data-si-valores="${esc(f.showIf.in.join('|'))}"` : ''} hidden` : '',
+  ].join('');
+  const wrapAttrs = `data-k="${f.k}" data-label="${esc(f.label)}"${reqAttr}${attrs}`;
+  // Todas las opcionales se marcan igual; data-label no cambia porque es el nombre de la columna en la hoja
+  const lab = esc(f.label.replace(/ \(opcional\)$/, '')) + (f.required ? ' <span class="req" aria-hidden="true">*</span>' : ' <span class="opc">(opcional)</span>');
   const describe = f.hint ? ` aria-describedby="${id}-h"` : '';
   if (f.type === 'radio') {
     return `<fieldset class="field choice-grid" ${wrapAttrs}><legend>${lab}</legend>${f.options
@@ -575,7 +583,7 @@ function formField(f) {
   }
   let control;
   if (f.type === 'textarea') {
-    control = `<textarea class="textarea" id="${id}" name="${f.k}" rows="${f.rows || 3}"${f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : ''}${describe}${req}></textarea>`;
+    control = `<textarea class="textarea" id="${id}" name="${f.k}" rows="${f.rows || 3}" maxlength="1000"${f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : ''}${describe}${req}></textarea>`;
   } else if (f.type === 'select') {
     control = `<select class="input" id="${id}" name="${f.k}"${describe}${req}><option value="">Elige una opción</option>${f.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`;
   } else {
@@ -605,7 +613,7 @@ function formBody(def) {
     )
     .join('');
   const sensitive = def.sensitiveNote
-    ? `<label class="consent"><input type="checkbox" name="autorizacion_sensibles" data-label="Autorizó datos sensibles"><span>${esc(def.sensitiveNote)}</span></label>`
+    ? `<div data-sensibles="${def.sensitiveFields.join(',')}" hidden><label class="consent"><input type="checkbox" name="autorizacion_sensibles" data-label="Autorizó datos sensibles"><span>${esc(def.sensitiveNote)}</span></label><p class="field__error" data-error-for="autorizacion_sensibles"></p></div>`
     : '';
   const online = def.online ? `<a class="btn btn--light" href="{{link:${def.online.link}}}" target="_blank" rel="noopener">${esc(def.online.label)}{{icon:external:icon--sm}}</a>` : '';
   return `

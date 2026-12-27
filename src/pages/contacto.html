@@ -27,8 +27,8 @@ light: true
           <h2>Cuéntanos qué necesitas</h2>
           <p>Al enviar, se abre WhatsApp con tu mensaje listo.</p>
         </div>
-        <fieldset class="field choice-grid">
-          <legend>¿Qué quieres proteger?</legend>
+        <fieldset class="field choice-grid" data-k="necesidad" data-req="1">
+          <legend>¿Qué quieres proteger? <span class="req" aria-hidden="true">*</span></legend>
           <label class="choice"><input type="radio" name="necesidad" value="Mi carro o moto"><span>Carro o moto</span></label>
           <label class="choice"><input type="radio" name="necesidad" value="Mi vida o mi salud"><span>Vida o salud</span></label>
           <label class="choice"><input type="radio" name="necesidad" value="Mi hogar"><span>Hogar</span></label>
@@ -38,10 +38,10 @@ light: true
           <p class="field__error" data-error-for="necesidad"></p>
         </fieldset>
         <div class="form__row form__row--2">
-          <div class="field"><label for="nombre">Nombre</label><input class="input" id="nombre" name="nombre" type="text" autocomplete="name"><p class="field__error" data-error-for="nombre"></p></div>
-          <div class="field"><label for="telefono">Celular o WhatsApp</label><input class="input" id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+57"><p class="field__error" data-error-for="telefono"></p></div>
+          <div class="field" data-k="nombre" data-req="1" data-rule="nombre"><label for="nombre">Nombre <span class="req" aria-hidden="true">*</span></label><input required class="input" id="nombre" name="nombre" type="text" autocomplete="name"><p class="field__error" data-error-for="nombre"></p></div>
+          <div class="field" data-k="telefono" data-req="1" data-rule="celular"><label for="telefono">Celular o WhatsApp <span class="req" aria-hidden="true">*</span></label><input required class="input" id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="300 123 4567"><p class="field__error" data-error-for="telefono"></p></div>
         </div>
-        <div class="field"><label for="mensaje">Mensaje (si quieres contarnos algo más)</label><textarea class="textarea" id="mensaje" name="mensaje" rows="3"></textarea></div>
+        <div class="field"><label for="mensaje">Mensaje (si quieres contarnos algo más)</label><textarea class="textarea" id="mensaje" name="mensaje" rows="3" maxlength="1000"></textarea></div>
         <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;height:0;overflow:hidden"><label>No llenar este campo<input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
         <label class="consent"><input type="checkbox" name="autorizacion"><span>Autorizo a Agencia de Seguros Angopi Ltda. a tratar mis datos personales para atender mi solicitud, según la <a href="{{root}}politica-de-datos/">política de tratamiento de datos</a>.</span></label>
         <p class="field__error" data-error-for="autorizacion"></p>

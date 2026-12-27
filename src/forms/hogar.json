@@ -24,6 +24,7 @@
       "fields": [
         {
           "k": "nombre",
+          "rule": "minimo",
           "label": "Nombre o razón social",
           "type": "text",
           "required": true,
@@ -31,14 +32,16 @@
         },
         {
           "k": "celular",
+          "rule": "celular",
           "label": "Celular o WhatsApp",
           "type": "tel",
           "required": true,
           "autocomplete": "tel",
-          "placeholder": "+57"
+          "placeholder": "Ejemplo: 300 123 4567"
         },
         {
           "k": "correo",
+          "rule": "correo",
           "label": "Correo electrónico",
           "type": "email",
           "required": true,
@@ -46,6 +49,7 @@
         },
         {
           "k": "documento",
+          "rule": "documento",
           "label": "Número de identificación (opcional)",
           "type": "text",
           "hint": "Si prefieres, te lo pedimos por llamada.",
@@ -53,6 +57,7 @@
         },
         {
           "k": "nacimiento",
+          "rule": "nacimiento",
           "label": "Fecha de nacimiento (opcional)",
           "type": "date",
           "autocomplete": "bday"
@@ -65,6 +70,7 @@
       "fields": [
         {
           "k": "direccion",
+          "rule": "direccion",
           "label": "Dirección del inmueble",
           "type": "text",
           "required": true,
@@ -73,6 +79,7 @@
         },
         {
           "k": "ciudad",
+          "rule": "texto",
           "label": "Ciudad o municipio",
           "type": "text",
           "required": true,
@@ -82,12 +89,19 @@
           "k": "tipo_inmueble",
           "label": "Tipo de inmueble",
           "type": "radio",
+          "required": true,
           "options": [
             "Casa",
             "Casa en conjunto cerrado",
             "Apartamento",
             "Otro"
           ]
+        },
+        {
+          "k": "tipo_otro",
+          "showIf": {"k":"tipo_inmueble","in":["Otro"]},
+          "label": "¿Qué tipo de inmueble es?",
+          "type": "text"
         },
         {
           "k": "uso",
@@ -114,6 +128,8 @@
         },
         {
           "k": "anio",
+          "rule": "anio",
+          "min": 1800,
           "label": "Año de construcción",
           "type": "number",
           "inputmode": "numeric",
@@ -121,6 +137,9 @@
         },
         {
           "k": "area",
+          "rule": "numero",
+          "min": 1,
+          "max": 100000,
           "label": "Área construida (m²)",
           "type": "number",
           "inputmode": "decimal"
@@ -128,8 +147,8 @@
       ]
     },
     {
-      "title": "El edificio",
-      "intro": "Seguridad y ubicación dentro del edificio.",
+      "title": "Seguridad",
+      "intro": "Cómo está protegida tu vivienda.",
       "fields": [
         {
           "k": "vigilancia",
@@ -151,18 +170,30 @@
         },
         {
           "k": "pisos_edificio",
+          "rule": "entero",
+          "min": 1,
+          "max": 100,
+          "showIf": {"k":"tipo_inmueble","in":["Apartamento"]},
           "label": "Número total de pisos del edificio",
           "type": "number",
           "inputmode": "numeric"
         },
         {
           "k": "sotanos",
+          "rule": "entero",
+          "min": 0,
+          "max": 20,
+          "showIf": {"k":"tipo_inmueble","in":["Apartamento"]},
           "label": "Número total de sótanos",
           "type": "number",
           "inputmode": "numeric"
         },
         {
           "k": "piso_apto",
+          "rule": "entero",
+          "min": 1,
+          "max": 100,
+          "showIf": {"k":"tipo_inmueble","in":["Apartamento"]},
           "label": "Piso del apartamento",
           "type": "number",
           "inputmode": "numeric"
@@ -175,6 +206,7 @@
       "fields": [
         {
           "k": "valor_inmueble",
+          "rule": "dinero",
           "label": "Valor del inmueble",
           "type": "text",
           "inputmode": "numeric",
@@ -183,6 +215,7 @@
         },
         {
           "k": "valor_muebles",
+          "rule": "dinero",
           "label": "Valor global de muebles y enseres",
           "type": "text",
           "inputmode": "numeric",
@@ -191,6 +224,7 @@
         },
         {
           "k": "valor_electronicos",
+          "rule": "dinero",
           "label": "Valor global de equipos electrónicos",
           "type": "text",
           "inputmode": "numeric",
@@ -222,7 +256,7 @@
           "label": "Contenidos móviles y portátiles de más de $2.000.000",
           "type": "textarea",
           "rows": 2,
-          "hint": "Bienes que por su naturaleza se pueden usar fuera de la vivienda: bicicletas, cámaras, tablets, videojuegos, computadores portátiles, instrumentos musicales, etc. Los que superen $8.000.000 necesitan factura o avalúo. Ejemplo: computador marca X, año X, valor $12.000.000 (adjunto factura)."
+          "hint": "Bienes que por su naturaleza se pueden usar fuera de la vivienda: bicicletas, cámaras, tablets, videojuegos, computadores portátiles, instrumentos musicales, etc. Los que superen $8.000.000 necesitan factura o avalúo. Ejemplo: computador marca X, año X, valor $12.000.000 (tengo la factura)."
         }
       ]
     },
@@ -246,6 +280,7 @@
         },
         {
           "k": "soportes",
+          "showIf": {"k":"contenidos_moviles,joyas,obras_arte"},
           "label": "Facturas o avalúos",
           "type": "radio",
           "options": [
@@ -268,6 +303,10 @@
         },
         {
           "k": "duracion_credito",
+          "rule": "entero",
+          "min": 1,
+          "max": 480,
+          "showIf": {"k":"entidad_financiera"},
           "label": "Duración faltante del crédito (meses)",
           "type": "number",
           "inputmode": "numeric"
