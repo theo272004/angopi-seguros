@@ -5,7 +5,7 @@
   "crumbs": [
     [
       "Personas",
-      "personas/#auto"
+      "personas/#carro"
     ]
   ],
   "crumb": "Cotizar seguro de autos",
@@ -25,6 +25,7 @@
       "fields": [
         {
           "k": "nombre",
+          "rule": "nombre",
           "label": "Nombre completo",
           "type": "text",
           "required": true,
@@ -32,14 +33,16 @@
         },
         {
           "k": "celular",
+          "rule": "celular",
           "label": "Celular o WhatsApp",
           "type": "tel",
           "required": true,
           "autocomplete": "tel",
-          "placeholder": "+57"
+          "placeholder": "Ejemplo: 300 123 4567"
         },
         {
           "k": "correo",
+          "rule": "correo",
           "label": "Correo electrónico",
           "type": "email",
           "required": true,
@@ -47,6 +50,7 @@
         },
         {
           "k": "nacimiento",
+          "rule": "nacimiento",
           "label": "Fecha de nacimiento",
           "type": "date",
           "autocomplete": "bday"
@@ -59,13 +63,16 @@
       "fields": [
         {
           "k": "placa",
+          "rule": "placa",
           "label": "Placa",
           "type": "text",
           "required": true,
-          "placeholder": "Ejemplo: ABC123"
+          "placeholder": "Ejemplo: ABC123",
+          "hint": "Si es nuevo y aún no tiene placa, escribe «Nuevo»."
         },
         {
           "k": "marca",
+          "rule": "minimo",
           "label": "Marca",
           "type": "text",
           "required": true,
@@ -73,6 +80,8 @@
         },
         {
           "k": "modelo",
+          "rule": "anio",
+          "min": 1950,
           "label": "Modelo (año)",
           "type": "number",
           "inputmode": "numeric",
@@ -80,6 +89,7 @@
         },
         {
           "k": "ciudad_circulacion",
+          "rule": "texto",
           "label": "Ciudad de circulación",
           "type": "text"
         },

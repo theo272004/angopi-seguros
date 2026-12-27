@@ -674,6 +674,13 @@ body.nav-open .nav-shell .menu-toggle { background: var(--brand-800) !important;
 .input[aria-invalid="true"] { border-color: var(--error); }
 .field__error { font-size: var(--fs-xs); font-weight: 500; color: var(--error); }
 .field__error:empty { display: none; }
+.field__error.is-pista { color: var(--muted); }
+/* Al cambiar de paso, que el menú fijo no tape el formulario */
+.cotizador { scroll-margin-top: 130px; }
+.field[hidden], [data-sensibles][hidden] { display: none; }
+.opc { font-weight: 400; color: var(--muted); }
+.textarea[aria-invalid="true"] { border-color: var(--error); }
+.sugerencia { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; cursor: pointer; }
 .field__hint { font-size: var(--fs-xs); color: var(--muted); }
 .consent { display: flex; gap: 12px; align-items: flex-start; font-size: var(--fs-sm); color: var(--muted); }
 .consent input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--brand-800); }
@@ -1979,7 +1986,7 @@ body { font-weight: 500; }
 }
 @media (min-width: 960px) { .cot-fields .textarea { min-height: 0; height: 64px; } .cot-fields { align-items: start; } .cot-fields .field__hint { font-size: var(--fs-xs); line-height: 1.45; } }
 @media (max-width: 959px) { .cot-side .lead { display: none; } }
-.cotizador.form { gap: 0; } .cotizador .cot-nav { margin-top: 18px; } .cotizador .cot-step .consent + .field__error, .cotizador .consent + .consent { margin-top: 12px; }
+.cotizador.form { gap: 0; } .cotizador .cot-nav { margin-top: 18px; } .cotizador .cot-step .consent + .field__error, .cotizador [data-sensibles] { margin-top: 12px; }
 
 /* ---------- Tarifas SOAT 2026 ---------- */
 .soat-jump { margin-bottom: 20px; }

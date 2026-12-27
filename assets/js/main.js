@@ -436,10 +436,301 @@
   })();
 
 
+  // ---------------------------------------------------------------------------
+  // Revisión de formularios (contacto y cotizadores): la misma en todos.
+  // Al escribir orienta en gris; al salir del campo, o si algo ya es imposible, avisa en rojo.
+  // Cada campo dice su regla en data-rule (ver src/forms/*.json → "rule").
+  // ---------------------------------------------------------------------------
+  function soloDigitos(v) { return String(v || '').replace(/\D/g, ''); }
+
+  // Separa un celular colombiano (con o sin 57) de uno de otro país (empieza con + o 00)
+  function leerNumero(v) {
+    v = String(v || '').trim();
+    var d = soloDigitos(v);
+    var inter = /^\(?\+/.test(v);
+    if (!inter && /^00/.test(d)) { inter = true; d = d.slice(2); }
+    if (d.slice(0, 2) === '57' && (inter || d.length > 2)) return { co: true, d: d.slice(2) };
+    return { co: !inter, d: d };
+  }
+  // El script de la hoja rechaza lo que empieza con «+»: se envían solo los números
+  function numeroParaEnviar(v) { return leerNumero(v).d; }
+  function plural(n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); }
+
+  // Errores de dominio frecuentes: se sugieren, no bloquean
+  var DOMINIOS = {
+    'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.com.co': 'gmail.com',
+    'hotmal.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmial.com': 'hotmail.com', 'hotmil.com': 'hotmail.com', 'hotmail.co': 'hotmail.com',
+    'outlok.com': 'outlook.com', 'outlook.co': 'outlook.com', 'yaho.com': 'yahoo.com', 'iclud.com': 'icloud.com',
+  };
+
+  // Cada regla recibe el valor y si la persona sigue escribiendo.
+  // Devuelve '' (bien), un texto (error) o { pista: texto } (aún falta, sin regañar).
+  var REGLAS = {
+    celular: function (v, escribiendo) {
+      if (/[^\d\s()+.-]/.test(v)) return 'Escribe solo números, sin letras.';
+      if (v.lastIndexOf('+') > 1) return 'Revisa el número: el signo + va solo al comienzo.';
+      var n = leerNumero(v);
+      var largo = n.d.length;
+      if (!n.co) {
+        if (largo > 15) return 'Le sobran números: revisa el número.';
+        if (largo < 8) return escribiendo ? { pista: 'Escribe el número con el código del país.' } : 'El número está incompleto.';
+        return '';
+      }
+      if (largo && !/^(3|6$|60)/.test(n.d) && !(escribiendo && /^(57?|0{1,2})$/.test(n.d))) return 'Debe empezar por 3 (celular) o 60 (fijo). Si es de otro país, escribe + y el código.';
+      if (largo > 10) return 'Le ' + (largo === 11 ? 'sobra 1 número' : 'sobran ' + (largo - 10) + ' números') + ': deben ser 10.';
+      if (largo < 10) {
+        var falta = (largo === 9 ? 'Falta 1 número' : 'Faltan ' + (10 - largo) + ' números');
+        return escribiendo ? { pista: falta + '.' } : 'Número incompleto. ' + falta + ': deben ser 10.';
+      }
+      return /^(\d)\1+$/.test(n.d) ? 'Revisa el número, no parece real.' : '';
+    },
+    correo: function (v, escribiendo) {
+      if (/\s/.test(v)) return 'El correo no lleva espacios.';
+      if (v.split('@').length > 2) return 'El correo lleva una sola @.';
+      if (/[,;<>()]/.test(v)) return 'Revisa el correo: tiene un signo que no va.';
+      var p = v.split('@');
+      var dom = (p[1] || '').toLowerCase();
+      var msg = '';
+      if (p.length < 2) msg = 'Le falta la @. Ejemplo: nombre@gmail.com';
+      else if (!p[0]) msg = 'Falta lo que va antes de la @.';
+      else if (!dom) msg = 'Falta lo que va después de la @. Ejemplo: gmail.com';
+      else if (dom.indexOf('.') < 0) msg = 'Falta el final del correo, como .com o .co.';
+      else if (/\.(con|cmo|vom|comm|ocm)$/.test(dom)) msg = 'Revisa el final: ¿es .com?';
+      else if (!/^([a-z0-9ñáéíóú]([a-z0-9ñáéíóú-]*[a-z0-9ñáéíóú])?\.)+[a-z]{2,}$/.test(dom) || /^\.|\.\.|\.$/.test(p[0])) msg = 'Revisa tu correo, parece que le falta algo.';
+      return msg && escribiendo ? { pista: msg } : msg;
+    },
+    nombre: function (v, escribiendo) {
+      if (/[\d@]/.test(v)) return 'Escribe el nombre sin números ni @.';
+      return !escribiendo && v.replace(/[\s.'-]/g, '').length < 2 ? 'Escribe el nombre completo.' : '';
+    },
+    texto: function (v, escribiendo) {
+      if (escribiendo) return '';
+      return !/\D/.test(v) || v.length < 2 ? 'Escribe el nombre de la ciudad.' : '';
+    },
+    minimo: function (v, escribiendo) { return !escribiendo && !/[^\s.,_-].*[^\s.,_-]/.test(v) ? 'Está muy corto, revísalo.' : ''; },
+    direccion: function (v, escribiendo) { return !escribiendo && v.length < 5 ? 'Escribe la dirección completa.' : ''; },
+    documento: function (v, escribiendo, box) {
+      if (/[^a-z\d\s.-]/i.test(v)) return 'Escribe solo números o letras.';
+      var tipo = box.parentNode.querySelector('[data-k$="tipo_id"] select');
+      tipo = tipo ? tipo.value : '';
+      var conLetras = !tipo || /Pasaporte|Otro|extranjería/.test(tipo);
+      if (!conLetras && /[a-z]/i.test(v)) return 'Este documento lleva solo números.';
+      var largo = v.replace(/[\s.-]/g, '').length;
+      var max = /ciudadanía|Tarjeta|NIT/.test(tipo) ? 10 : 20;
+      if (/Tarjeta|ciudadanía/.test(tipo) && largo > max) return 'Le sobran números: son máximo 10.';
+      if (largo > max) return 'El número es muy largo, revísalo.';
+      return !escribiendo && largo < 5 ? 'El número está incompleto.' : '';
+    },
+    nacimiento: function (v, escribiendo) {
+      if (escribiendo) return '';
+      var hoy = new Date();
+      var f = new Date(v + 'T00:00:00');
+      if (f > hoy) return 'La fecha no puede ser en el futuro.';
+      return f.getFullYear() < hoy.getFullYear() - 110 ? 'Revisa el año de nacimiento.' : '';
+    },
+    placa: function (v, escribiendo) {
+      if (/^(nuev[oa]|0\s*km|sin\s*placa)$/i.test(v)) return '';
+      var p = v.replace(/[\s-]/g, '').toUpperCase();
+      if (/[^A-Z\d]/.test(p)) return 'La placa lleva solo letras y números.';
+      if (escribiendo) return p.length > 6 && !/^SINPLACA/.test(p) ? 'Le sobran caracteres: la placa tiene 6.' : '';
+      return /^([A-Z]{3}\d{3}|[A-Z]{1,2}\d{4})$/.test(p) ? '' : 'Revisa la placa: son 3 letras y 3 números, como ABC123.';
+    },
+    dinero: function (v, escribiendo) {
+      if (/[^\d\s.,$']/.test(v)) return 'Escribe solo el número, sin letras. Ejemplo: 250.000.000';
+      var n = Number(soloDigitos(v.replace(/,\d{1,2}$/, '')));
+      if (!escribiendo && !/\d/.test(v)) return 'Escribe el valor en números.';
+      return !escribiendo && n > 0 && n < 10000 ? 'Escribe el valor completo en pesos, con todos los ceros. Ejemplo: 250.000.000' : '';
+    },
+    anio: function (v, escribiendo, box) {
+      var tope = new Date().getFullYear() + 1;
+      if (/\D/.test(v)) return 'Escribe el año con 4 números. Ejemplo: 2015';
+      if (v.length < 4) return escribiendo ? '' : 'Escribe el año con 4 números. Ejemplo: 2015';
+      var min = Number(box.getAttribute('data-min'));
+      return Number(v) < min || Number(v) > tope ? 'Revisa el año: debe estar entre ' + min + ' y ' + tope + '.' : '';
+    },
+    numero: function (v, escribiendo, box) {
+      var n = Number(v);
+      var min = Number(box.getAttribute('data-min'));
+      var max = Number(box.getAttribute('data-max'));
+      if (n > max || n < 0 || (!escribiendo && n < min)) return 'Debe ser un número entre ' + min + ' y ' + max.toLocaleString('es-CO') + '.';
+      return '';
+    },
+    entero: function (v, escribiendo, box) {
+      if (Number(v) % 1) return 'Escribe un número sin decimales.';
+      var msg = REGLAS.numero(v, escribiendo, box);
+      if (msg || escribiendo || box.getAttribute('data-k') !== 'piso_apto') return msg;
+      var pisos = box.parentNode.querySelector('[data-k="pisos_edificio"] input');
+      return pisos && pisos.value && Number(v) > Number(pisos.value) ? 'El edificio tiene ' + plural(Number(pisos.value), 'piso', 'pisos') + ': revisa el piso del apartamento.' : '';
+    },
+  };
+
+  // Lleva al campo por corregir y lo centra, para que el menú fijo no lo tape
+  function irA(el) {
+    el.focus({ preventScroll: true });
+    (el.closest('.field, .consent') || el).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function crearRevisor(form) {
+    var cajas = Array.prototype.slice.call(form.querySelectorAll('[data-k]'));
+    var estado = form.querySelector('[data-status]');
+    var presionando = false;
+
+    function caja(k) { return cajas.filter(function (b) { return b.getAttribute('data-k') === k; })[0]; }
+    function control(box) { return box.querySelector('input, select, textarea'); }
+    function esOpcion(box) { return /^(radio|checkbox)$/.test(control(box).type); }
+    function valor(box) {
+      if (!esOpcion(box)) return String(control(box).value || '').trim();
+      return Array.prototype.map.call(box.querySelectorAll('input:checked'), function (c) { return c.value; }).join(', ');
+    }
+    function valorEnvio(box) {
+      if (box.hidden) return ''; // una pregunta que no aplica no se envía aunque se haya llenado antes
+      var v = valor(box);
+      var regla = box.getAttribute('data-rule');
+      if (regla === 'celular') return numeroParaEnviar(v);
+      return regla === 'placa' ? v.toUpperCase() : v;
+    }
+    function pintar(k, msg, pista) {
+      var p = form.querySelector('[data-error-for="' + k + '"]');
+      if (!p) return;
+      if (p.textContent !== msg) p.textContent = msg;
+      p.classList.toggle('is-pista', !!pista);
+      Array.prototype.forEach.call(form.querySelectorAll('[name="' + k + '"]'), function (el) {
+        el.setAttribute('aria-invalid', msg && !pista ? 'true' : 'false');
+      });
+    }
+    function sugerirCorreo(box) {
+      var input = control(box);
+      var p = input.value.trim().split('@');
+      var bueno = p.length === 2 && DOMINIOS[p[1].toLowerCase()];
+      if (!bueno) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sugerencia';
+      b.textContent = p[0] + '@' + bueno;
+      b.addEventListener('click', function () { input.value = b.textContent; revisar(box); input.focus(); });
+      pintar(box.getAttribute('data-k'), '¿Quisiste decir ', true);
+      var h = form.querySelector('[data-error-for="' + box.getAttribute('data-k') + '"]');
+      h.appendChild(b);
+      h.appendChild(document.createTextNode('?'));
+    }
+    // Devuelve true si el campo está bien
+    function revisar(box, escribiendo) {
+      var k = box.getAttribute('data-k');
+      if (box.hidden) { pintar(k, ''); return true; }
+      var el = control(box);
+      var v = valor(box);
+      var regla = REGLAS[box.getAttribute('data-rule')];
+      var r = '';
+      if (el.validity && el.validity.badInput) r = escribiendo ? '' : (el.type === 'date' ? 'Completa la fecha: día, mes y año.' : 'Escribe solo números.');
+      else if (!v) r = box.getAttribute('data-req') && !escribiendo ? (esOpcion(box) ? 'Elige una opción.' : 'Este dato es obligatorio.') : '';
+      else if (regla) r = regla(v, !!escribiendo, box);
+      var pista = !!(r && r.pista);
+      pintar(k, pista ? r.pista : r, pista);
+      if (!r && !escribiendo && v && box.getAttribute('data-rule') === 'correo') sugerirCorreo(box);
+      if (estado && !form.querySelector('[aria-invalid="true"]') && /^Revisa/.test(estado.textContent)) estado.textContent = '';
+      return !r || pista;
+    }
+
+    // Preguntas que dependen de otra (por ejemplo, el piso solo si es apartamento)
+    function actualizar() {
+      cajas.forEach(function (box) {
+        var si = box.getAttribute('data-si');
+        if (!si) return;
+        var valores = box.getAttribute('data-si-valores');
+        box.hidden = !si.split(',').some(function (k) {
+          var o = caja(k);
+          var v = o && !o.hidden ? valor(o) : '';
+          return valores ? valores.split('|').indexOf(v) > -1 : !!v;
+        });
+      });
+      var sens = form.querySelector('[data-sensibles]');
+      if (sens) sens.hidden = !sens.getAttribute('data-sensibles').split(',').some(function (k) { return valorEnvio(caja(k)); });
+    }
+
+    // Revisa un paso (o todo el formulario) y devuelve el primer campo por corregir
+    function revisarTodo(zona) {
+      var primero = null;
+      actualizar();
+      cajas.forEach(function (box) {
+        if (zona.contains(box) && !revisar(box) && !primero) primero = control(box);
+      });
+      if (zona.querySelector('[name="autorizacion"]')) {
+        var a = form.elements.autorizacion;
+        pintar('autorizacion', a.checked ? '' : 'Necesitamos tu autorización para enviar tu solicitud.');
+        if (!a.checked && !primero) primero = a;
+        // Solo se pide si la persona llenó alguno de esos datos
+        var s = form.elements.autorizacion_sensibles;
+        if (s) {
+          var falta = !s.closest('[data-sensibles]').hidden && !s.checked;
+          pintar('autorizacion_sensibles', falta ? 'Marca esta casilla o, si prefieres no autorizarlo, vuelve atrás y borra esos datos.' : '');
+          if (falta && !primero) primero = s;
+        }
+      }
+      return primero;
+    }
+
+    cajas.forEach(function (box) {
+      var k = box.getAttribute('data-k');
+      var p = form.querySelector('[data-error-for="' + k + '"]');
+      if (!p) return;
+      p.id = 'error-' + k;
+      Array.prototype.forEach.call(box.querySelectorAll('input, select, textarea'), function (el) {
+        el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' ' + p.id).trim());
+        if (el.type !== 'date') return;
+        var h = new Date();
+        el.max = h.getFullYear() + '-' + ('0' + (h.getMonth() + 1)).slice(-2) + '-' + ('0' + h.getDate()).slice(-2);
+      });
+    });
+
+    form.addEventListener('input', function (e) {
+      actualizar();
+      var box = e.target.closest('[data-k]');
+      if (!box) {
+        if (e.target.type === 'checkbox' && e.target.checked) pintar(e.target.name, '');
+        return;
+      }
+      // «Ninguna de las anteriores» no se combina con las demás
+      if (e.target.type === 'checkbox' && e.target.checked) {
+        var ninguna = /^Ningun[ao]/.test(e.target.value);
+        Array.prototype.forEach.call(box.querySelectorAll('input:checked'), function (c) {
+          if (c !== e.target && (ninguna || /^Ningun[ao]/.test(c.value))) c.checked = false;
+        });
+      }
+      // Si ya estaba marcado en rojo, sigue la revisión completa hasta que quede bien
+      var enRojo = e.target.getAttribute('aria-invalid') === 'true';
+      revisar(box, !(enRojo || esOpcion(box)) || e.target.type === 'date');
+      // Cambiar el tipo de documento o los pisos vuelve a revisar el campo que depende de ellos
+      if (/tipo_id$/.test(k(box))) otraVez(k(box).replace('tipo_id', 'documento'));
+      if (k(box) === 'pisos_edificio') otraVez('piso_apto');
+    });
+    function k(box) { return box.getAttribute('data-k'); }
+    function otraVez(clave) { var o = caja(clave); if (o && valor(o)) revisar(o); }
+
+    // Al salir del campo. Se espera a que termine el clic: si el aviso apareciera antes,
+    // movería los botones y se perdería ese clic.
+    document.addEventListener('pointerdown', function () { presionando = true; }, true);
+    ['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, function () { presionando = false; }, true); });
+    form.addEventListener('focusout', function (e) {
+      var el = e.target;
+      var box = el.closest('[data-k]');
+      if (!box || esOpcion(box)) return;
+      var mirar = function () {
+        if (presionando) { window.setTimeout(mirar, 80); return; }
+        if (document.activeElement === el || !box.getClientRects().length) return;
+        if (box.getAttribute('data-rule') === 'dinero' && revisar(box) && soloDigitos(el.value)) {
+          el.value = '$' + soloDigitos(el.value.replace(/,\d{1,2}$/, '')).replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+$)/g, '.');
+        }
+        revisar(box);
+      };
+      window.setTimeout(mirar, 120);
+    });
+    actualizar();
+    return { revisarTodo: revisarTodo, valorEnvio: valorEnvio };
+  }
+
   // Cotizadores propios (por pasos): se guardan en la hoja de Angopi y avisan por correo
   Array.prototype.forEach.call(document.querySelectorAll('form[data-cotizador]'), function (form) {
-    var hoy = new Date().toISOString().slice(0, 10);
-    Array.prototype.forEach.call(form.querySelectorAll('input[data-hasta-hoy]'), function (d) { d.max = hoy; });
+    var revisor = crearRevisor(form);
     var steps = Array.prototype.slice.call(form.querySelectorAll('.cot-step'));
     var total = steps.length;
     var now = 0;
@@ -451,40 +742,10 @@
     var bar = form.querySelector('.cot-progress__bar');
     var done = form.parentNode.querySelector('[data-done]');
 
-    function fieldValue(box) {
-      var k = box.getAttribute('data-k');
-      var checked = box.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked');
-      if (box.querySelector('input[type="radio"], input[type="checkbox"]')) {
-        return Array.prototype.map.call(checked, function (c) { return c.value; }).join(', ');
-      }
-      var el = form.elements[k];
-      return el ? String(el.value || '').trim() : '';
-    }
-    function setErr(k, msg) {
-      var h = form.querySelector('[data-error-for="' + k + '"]');
-      if (h) h.textContent = msg || '';
-      var el = form.elements[k];
-      if (el && el.setAttribute && el.type !== 'radio' && el.type !== 'checkbox') el.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    }
     function validate(i) {
-      var first = null;
-      Array.prototype.forEach.call(steps[i].querySelectorAll('[data-k]'), function (box) {
-        var k = box.getAttribute('data-k');
-        var v = fieldValue(box);
-        var msg = '';
-        var type = (form.elements[k] && form.elements[k].type) || '';
-        if (box.getAttribute('data-req') && !v) msg = 'Este dato es obligatorio.';
-        else if (v && type === 'tel' && !/^[+()\d\s-]{7,20}$/.test(v)) msg = 'Escribe un número válido.';
-        else if (v && type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) msg = 'Revisa tu correo, parece que le falta algo.';
-        setErr(k, msg);
-        if (msg && !first) first = form.elements[k] && form.elements[k].length && form.elements[k][0] ? form.elements[k][0] : form.elements[k];
-      });
-      if (i === total - 1 && !form.elements.autorizacion.checked) {
-        setErr('autorizacion', 'Necesitamos tu autorización para enviar tu solicitud.');
-        if (!first) first = form.elements.autorizacion;
-      } else if (i === total - 1) setErr('autorizacion', '');
-      if (first) { first.focus(); if (status) status.textContent = 'Revisa los campos marcados.'; return false; }
-      if (status) status.textContent = '';
+      var first = revisor.revisarTodo(steps[i]);
+      if (first) { irA(first); status.textContent = 'Revisa los campos marcados.'; return false; }
+      status.textContent = '';
       return true;
     }
     function show(i, inicial) {
@@ -506,10 +767,17 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!validate(now)) return;
+      // Enter en un paso intermedio avanza; solo se envía desde el último, con la autorización marcada
+      if (now < total - 1) { if (validate(now)) show(now + 1); return; }
+      for (var n = 0; n < total; n++) {
+        if (!revisor.revisarTodo(steps[n])) continue;
+        if (n !== now) show(n);
+        validate(n);
+        return;
+      }
       var campos = [];
       Array.prototype.forEach.call(form.querySelectorAll('[data-k]'), function (box) {
-        campos.push({ k: box.getAttribute('data-k'), e: box.getAttribute('data-label'), v: fieldValue(box) });
+        campos.push({ k: box.getAttribute('data-k'), e: box.getAttribute('data-label'), v: revisor.valorEnvio(box) });
       });
       var sens = form.elements.autorizacion_sensibles;
       var payload = {
@@ -517,7 +785,7 @@
         producto: form.getAttribute('data-producto'),
         pagina: location.href,
         autorizacion: 'si',
-        sensibles: sens ? (sens.checked ? 'si' : 'no') : '',
+        sensibles: sens && !sens.closest('[hidden]') ? (sens.checked ? 'si' : 'no') : '',
         trampa: (form.elements.sitio_web && form.elements.sitio_web.value) || '',
         campos: campos,
       };
@@ -550,42 +818,21 @@
   Array.prototype.forEach.call(forms, function (form) {
     var status = form.querySelector('[data-status]');
 
-    function setError(field, message) {
-      var input = form.querySelector('[name="' + field + '"]');
-      var holder = form.querySelector('[data-error-for="' + field + '"]');
-      if (input && input.type !== 'radio' && input.type !== 'checkbox') {
-        input.setAttribute('aria-invalid', message ? 'true' : 'false');
-      }
-      if (holder) holder.textContent = message || '';
-    }
+    var revisor = crearRevisor(form);
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var data = new FormData(form);
       var nombre = (data.get('nombre') || '').toString().trim();
-      var telefono = (data.get('telefono') || '').toString().trim();
+      var telefono = numeroParaEnviar(data.get('telefono'));
       var necesidad = (data.get('necesidad') || '').toString().trim();
       var mensaje = (data.get('mensaje') || '').toString().trim();
       var ciudad = (data.get('ciudad') || '').toString().trim();
       var correo = (data.get('correo') || '').toString().trim();
-      var acepta = data.get('autorizacion');
-      var firstInvalid = null;
-
-      var checks = [
-        ['nombre', nombre.length >= 2 ? '' : 'Escribe tu nombre.'],
-        ['telefono', /^[+()\d\s-]{7,20}$/.test(telefono) ? '' : 'Escribe un número de contacto válido.'],
-        ['correo', !correo || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo) ? '' : 'Revisa tu correo, parece que le falta algo.'],
-        ['necesidad', necesidad ? '' : 'Cuéntanos qué quieres proteger.'],
-        ['autorizacion', acepta ? '' : 'Necesitamos tu autorización para contactarte.'],
-      ];
-      checks.forEach(function (c) {
-        if (!form.querySelector('[name="' + c[0] + '"]')) return;
-        setError(c[0], c[1]);
-        if (c[1] && !firstInvalid) firstInvalid = form.querySelector('[name="' + c[0] + '"]');
-      });
+      var firstInvalid = revisor.revisarTodo(form);
 
       if (firstInvalid) {
-        firstInvalid.focus();
+        irA(firstInvalid);
         if (status) status.textContent = 'Revisa los campos marcados.';
         return;
       }

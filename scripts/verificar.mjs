@@ -34,6 +34,9 @@ for (const f of htmls(DIST)) {
     let p = normalize(join(dirname(f), u));
     if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
     if (!existsSync(p)) errores.push(`${f.replace(DIST, '')}: enlace roto → ${m[1]}`);
+    // La sección a la que apunta (#algo) también tiene que existir
+    const ancla = decodeURIComponent(m[1].split('#')[1] || '');
+    if (ancla && p.endsWith('.html') && existsSync(p) && !readFileSync(p, 'utf8').includes(`id="${ancla}"`)) errores.push(`${f.replace(DIST, '')}: sección inexistente → ${m[1]}`);
   }
 }
 
@@ -42,12 +45,22 @@ const dirForms = join(ROOT, 'src/forms');
 for (const f of readdirSync(dirForms).filter((x) => x.endsWith('.json'))) {
   const def = JSON.parse(readFileSync(join(dirForms, f), 'utf8'));
   const claves = new Set();
+  const etiquetas = new Set();
   const todos = def.steps.flatMap((s) => s.fields);
   for (const q of todos) {
     if (claves.has(q.k)) errores.push(`${f}: pregunta repetida «${q.k}»`);
     claves.add(q.k);
+    // La etiqueta es la columna en la hoja: si se repite, una respuesta borra a la otra
+    if (etiquetas.has(q.label)) errores.push(`${f}: etiqueta repetida «${q.label}»`);
+    etiquetas.add(q.label);
     if (['radio', 'checkbox', 'select'].includes(q.type) && !q.options?.length) errores.push(`${f}: «${q.k}» no tiene opciones`);
   }
+  for (const q of todos) for (const k of q.showIf ? q.showIf.k.split(',') : []) {
+    const origen = todos.find((x) => x.k === k);
+    if (!origen) errores.push(`${f}: «${q.k}» depende de «${k}», que no existe`);
+    else for (const o of q.showIf.in || []) if (!origen.options?.includes(o)) errores.push(`${f}: «${q.k}» depende de una opción que no existe: «${o}»`);
+  }
+  for (const k of def.sensitiveFields || []) if (!claves.has(k)) errores.push(`${f}: sensitiveFields nombra «${k}», que no existe`);
   for (const k of ['nombre', 'celular', 'correo']) {
     const q = todos.find((x) => x.k === k);
     if (!q) errores.push(`${f}: falta «${k}»`);
