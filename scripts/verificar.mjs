@@ -34,6 +34,9 @@ for (const f of htmls(DIST)) {
     let p = normalize(join(dirname(f), u));
     if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
     if (!existsSync(p)) errores.push(`${f.replace(DIST, '')}: enlace roto → ${m[1]}`);
+    // La sección a la que apunta (#algo) también tiene que existir
+    const ancla = decodeURIComponent(m[1].split('#')[1] || '');
+    if (ancla && p.endsWith('.html') && existsSync(p) && !readFileSync(p, 'utf8').includes(`id="${ancla}"`)) errores.push(`${f.replace(DIST, '')}: sección inexistente → ${m[1]}`);
   }
 }
 
