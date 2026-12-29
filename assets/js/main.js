@@ -328,7 +328,7 @@
   // Campos, datos y conexión siguen siendo los del proveedor. Si algo falla aquí, el cotizador funciona igual.
   var quoter = document.querySelector('arriendy-quoter');
   if (quoter) {
-    var QUOTER_CSS = ":host, .quoter-root, .quoter-root * { font-family: \"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif !important; } .card { background: #fff !important; box-shadow: none !important; border: 0 !important; } .card-title { font-family: \"Plus Jakarta Sans\", sans-serif !important; font-weight: 800 !important; color: #0a0a0c !important; } .card-subtitle, .label-count, .version-text { color: #474a52 !important; } label, .cb-label { color: #0a0a0c !important; } .form-control { color: #0a0a0c !important; border-color: #d6d6dc !important; border-radius: 14px !important; } .form-control:focus { border-color: #418ef2 !important; box-shadow: 0 0 0 4px rgba(65, 142, 242, .15) !important; } .form-control::placeholder { color: #6b6f78 !important; } .btn { border-radius: 999px !important; font-weight: 600 !important; transition: background-color .2s, color .2s, border-color .2s !important; } /* En este cotizador, btn-secondary es la opción elegida y btn-neutral la que no */ .btn-secondary { background: #418ef2 !important; border-color: #418ef2 !important; color: #fff !important; } .btn-neutral { background: #fff !important; border-color: #d6d6dc !important; color: #3a3c42 !important; } .btn-neutral:hover { border-color: #418ef2 !important; color: #418ef2 !important; } .btn-primary { background: #418ef2 !important; border-color: #418ef2 !important; color: #fff !important; } .btn-primary:hover { background: #418ef2 !important; } .circle { background: #d6d6dc !important; color: #fff !important; } .circle.active { background: #418ef2 !important; color: #fff !important; } .line { background: #d6d6dc !important; } .link, a { color: #418ef2 !important; } .cb-box { border-color: #d6d6dc !important; border-radius: 6px !important; } input:checked + .cb-box, .cb-box.checked, .cb-box.active { background: #418ef2 !important; border-color: #418ef2 !important; } .modal-backdrop { background: rgba(10, 10, 12, .45) !important; } .modal-container { max-width: 460px !important; border-radius: 28px !important; } .modal-content { display: block !important; min-height: 0 !important; padding: 32px !important; } .image-section { display: none !important; } .content-section { padding: 0 !important; } .modal-container h2 { font-family: \"Plus Jakarta Sans\", sans-serif !important; font-weight: 800 !important; color: #0a0a0c !important; padding-right: 36px; } .modal-container p { color: #474a52 !important; } .modal-container strong { color: #0a0a0c !important; } .close-button { background: #418ef2 !important; } .spinner { border-top-color: #418ef2 !important; } /* Última fila: el aviso de datos ocupa el espacio libre y el botón va a su lado, sin el hueco del proveedor */ .row.mt-5 { align-items: center !important; row-gap: 16px; } .row.mt-5 > .offset-3 { margin-left: 0 !important; flex: 0 0 auto !important; max-width: none !important; width: auto !important; min-width: 190px; } .cb-label { align-items: center !important; gap: 12px !important; font-size: 14px !important; line-height: 1.5 !important; } .version-text { bottom: 8px !important; }";
+    var QUOTER_CSS = ":host, .quoter-root, .quoter-root * { font-family: \"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif !important; } .card { background: #fff !important; box-shadow: none !important; border: 0 !important; } .card-title { font-family: \"Plus Jakarta Sans\", sans-serif !important; font-weight: 800 !important; color: #0a0a0c !important; } .card-subtitle, .label-count, .version-text { color: #474a52 !important; } label, .cb-label { color: #0a0a0c !important; } .form-control { color: #0a0a0c !important; border-color: #d6d6dc !important; border-radius: 14px !important; } .form-control:focus { border-color: #418ef2 !important; box-shadow: 0 0 0 4px rgba(65, 142, 242, .15) !important; } .form-control::placeholder { color: #6b6f78 !important; } .btn { border-radius: 999px !important; font-weight: 600 !important; transition: background-color .2s, color .2s, border-color .2s !important; } /* En este cotizador, btn-secondary es la opción elegida y btn-neutral la que no */ .btn-secondary { background: #418ef2 !important; border-color: #418ef2 !important; color: #fff !important; } .btn-neutral { background: #fff !important; border-color: #d6d6dc !important; color: #3a3c42 !important; } .btn-neutral:hover { border-color: #418ef2 !important; color: #418ef2 !important; } .btn-primary { background: #418ef2 !important; border-color: #418ef2 !important; color: #fff !important; } .btn-primary:hover { background: #418ef2 !important; } .circle { background: #d6d6dc !important; color: #fff !important; } .circle.active { background: #418ef2 !important; color: #fff !important; } .line { background: #d6d6dc !important; } .link, a { color: #418ef2 !important; } .cb-box { border-color: #d6d6dc !important; border-radius: 6px !important; } input:checked + .cb-box, .cb-box.checked, .cb-box.active { background: #418ef2 !important; border-color: #418ef2 !important; } .modal-backdrop { background: rgba(10, 10, 12, .45) !important; } .modal-container { max-width: 460px !important; border-radius: 28px !important; } .modal-content { display: block !important; min-height: 0 !important; padding: 32px !important; } .image-section { display: none !important; } .content-section { padding: 0 !important; } .modal-container h2 { font-family: \"Plus Jakarta Sans\", sans-serif !important; font-weight: 800 !important; color: #0a0a0c !important; padding-right: 36px; } .modal-container p { color: #474a52 !important; } .modal-container strong { color: #0a0a0c !important; } .close-button { background: #418ef2 !important; } .spinner { border-top-color: #418ef2 !important; } /* Última fila: el aviso de datos ocupa el espacio libre y el botón va a su lado, sin el hueco del proveedor */ .row.mt-5 { align-items: center !important; row-gap: 16px; } .row.mt-5 > .offset-3 { margin-left: 0 !important; flex: 0 0 auto !important; max-width: none !important; width: auto !important; min-width: 190px; } .cb-label { align-items: center !important; gap: 12px !important; font-size: 14px !important; line-height: 1.5 !important; } /* Número de versión del proveedor: no le sirve al cliente y en el celular quedaba encima de «Continuar» */ .version-text { display: none !important; }";
     var tries = 0;
     var dress = function () {
       if (quoter.shadowRoot) {
@@ -395,7 +395,7 @@
   // Ninguna línea termina con una palabra sola
   var WIDOW = 'p, li, h1, h2, h3, blockquote, cite, summary, figcaption, .list__title, .door__text, .door__title, .svc__title';
   each(WIDOW, function (el) {
-    if (el.querySelector(WIDOW) || el.hasAttribute('data-manifesto')) return;
+    if (el.querySelector(WIDOW) || el.hasAttribute('data-manifesto') || el.closest('.jump')) return;
     var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
     var last = null;
     var node;
@@ -413,6 +413,40 @@
       Array.prototype.forEach.call(saltos, function (b) { b.removeAttribute('aria-current'); });
       a.setAttribute('aria-current', 'true');
     });
+  });
+
+  // Flechas de la barra de seguros: mueven la lista casi una pantalla y se apagan al llegar al extremo
+  each('.jump-bar .jump', function (lista) {
+    var caja = document.createElement('div');
+    caja.className = 'jump-wrap';
+    var flecha = function (lado, nombre, trazo) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'jump-arrow';
+      b.setAttribute('aria-label', nombre);
+      b.innerHTML = '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + trazo + '"/></svg></span>';
+      b.addEventListener('click', function () { lista.scrollBy({ left: lado * lista.clientWidth * 0.8, behavior: calm ? 'auto' : 'smooth' }); });
+      return b;
+    };
+    var antes = flecha(-1, 'Ver los seguros anteriores', 'm15 18-6-6 6-6');
+    var despues = flecha(1, 'Ver más seguros', 'm9 18 6-6-6-6');
+    lista.parentNode.insertBefore(caja, lista);
+    caja.appendChild(antes);
+    caja.appendChild(lista);
+    caja.appendChild(despues);
+    var estado = function () {
+      antes.disabled = lista.scrollLeft < 4;
+      despues.disabled = lista.scrollLeft + lista.clientWidth > lista.scrollWidth - 4;
+    };
+    var medir = function () {
+      caja.classList.remove('is-larga');
+      caja.classList.toggle('is-larga', lista.scrollWidth > lista.clientWidth + 1);
+      estado();
+    };
+    medir();
+    lista.addEventListener('scroll', estado, { passive: true });
+    window.addEventListener('resize', medir);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
   });
 
   // Medición de clics hacia proveedores, formularios, citas y WhatsApp (solo si Analytics está cargado)
