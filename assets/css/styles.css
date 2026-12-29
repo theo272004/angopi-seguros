@@ -2183,3 +2183,35 @@ body { font-weight: 500; }
   .lhero .jump-bar { gap: 10px; padding-inline: 18px 8px; }
   .lhero .jump-link { padding-inline: 3px; font-size: 0.75rem; }
 }
+
+/* ---------- Cotizadores: el formulario no cambia de tamaño ----------
+   Cada campo reserva una línea debajo; ahí van la ayuda o el aviso, nunca los dos.
+   Todos los pasos miden lo mismo (el alto lo calcula main.js). */
+.field__nota { display: grid; width: 100%; min-height: 18px; font-size: var(--fs-xs); line-height: 18px; }
+.field__nota > * { grid-area: 1 / 1; line-height: 18px; }
+.field__hint:has(+ .field__error:not(:empty)) { visibility: hidden; }
+.cotizador .field { gap: 4px; align-content: start; }
+.cotizador .choice-grid { gap: 6px 8px; }
+.cotizador .choice-grid legend { margin-bottom: 6px; }
+.cotizador .cot-fields { gap: 4px 16px; }
+.cotizador .cot-nav { align-items: center; margin-top: 10px; }
+.cotizador .form-card__status { flex: 1; margin: 0; text-align: left; }
+.cotizador { display: flex; flex-direction: column; }
+@media (min-width: 960px) {
+  .cot-wrap { align-items: flex-start; }
+  .cotizador .input { min-height: 46px; padding-block: 9px; }
+}
+@media (min-width: 960px) and (max-height: 720px) {
+  .cot-wrap { padding-top: 84px; padding-bottom: 10px; }
+  .cot-card { padding: 18px 28px; }
+  .cot-side.frame { padding: 22px 28px; }
+  .cotizador .input { min-height: 40px; padding-block: 6px; }
+  .cotizador .cot-count { margin: 6px 0 4px; }
+  .cotizador .cot-step h2 { margin-bottom: 2px; font-size: 1.2rem; }
+  .cotizador .cot-step__intro { margin-bottom: 6px; font-size: var(--fs-sm); }
+  .cotizador .cot-nav { margin-top: 4px; }
+}
+.cotizador .field__nota .field__error:has(.sugerencia) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media (min-width: 640px) and (max-width: 1279px) { .cotizador .cot-fields .field__nota { min-height: 36px; } }
+/* Celular: «Revisa los campos marcados» tiene su propia línea, siempre reservada */
+@media (max-width: 639px) { .cotizador .form-card__status, .cotizador .form-card__status:empty { display: block; flex: 1 0 100%; min-height: 20px; line-height: 20px; } }
