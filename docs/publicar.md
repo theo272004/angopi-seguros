@@ -31,8 +31,15 @@ Las contraseñas nunca van en el repositorio ni en el chat: solo como Secrets de
 ## Plan B sin automatización
 `node scripts/build.mjs --prod` y subir el contenido de `dist/` (o el zip `deploy/angopi-publicar.zip`) con el Administrador de archivos del cPanel.
 
-## Primer despliegue (recomendado)
-1. Con `DEPLOY_ACTIVO=true`, ir a Actions → «Publicar en angopi.co (cPanel)» → Run workflow con **ensayo marcado**: lista lo que subiría y no sube nada.
-2. Si la lista es la esperada, volver a ejecutarlo con el ensayo **desmarcado** (o unir a `main`).
-3. Servidor `ftp.angopi.co`, puerto 21, FTPS explícito; cuenta `deploy@angopi.co` (arranca en `public_html`, por eso `FTP_DIR=/`).
-4. Si algo sale mal: restaurar `public_html` desde JetBackup (copias diarias).
+## Día del lanzamiento
+Solo con la autorización de Angopi. El 19 dic 2026 se devolvió el sitio viejo y la publicación quedó apagada (`DEPLOY_ACTIVO`).
+
+1. Unir a `main` lo que falte **antes** de activar: con la variable en `true`, todo lo que entra a `main` sale en angopi.co.
+2. Confirmar que hay una copia reciente de `public_html` en JetBackup.
+3. Settings → Secrets and variables → Actions → pestaña **Variables** → `DEPLOY_ACTIVO` = `true`. Cambiarla no publica nada por sí sola.
+4. Actions → «Publicar en angopi.co (cPanel)» → Run workflow, rama `main`, con **ensayo marcado**: lista lo que subiría y no sube nada.
+5. Si la lista es la esperada, repetir con el ensayo **desmarcado**: publica.
+6. Revisar www.angopi.co y enviar el sitemap en Search Console.
+
+Servidor `ftp.angopi.co`, puerto 21, FTPS explícito; cuenta `deploy@angopi.co` (arranca en `public_html`, por eso `FTP_DIR=/`).
+Si algo sale mal: `DEPLOY_ACTIVO` = `false` y restaurar `public_html` desde JetBackup.
