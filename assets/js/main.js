@@ -474,15 +474,19 @@
       if (!n.co) {
         if (largo > 15) return 'Le sobran números: revisa el número.';
         if (largo < 8) return escribiendo ? { pista: 'Escribe el número con el código del país.' } : 'El número está incompleto.';
-        return '';
+        if (n.d.charAt(0) === '0') return 'Revisa el código del país: no empieza por 0.';
+        if (n.d.charAt(0) === '1' && largo !== 11) return largo < 11 && escribiendo ? { pista: 'Con el código 1 son 10 números más.' } : 'Con el código 1 (EE. UU., Canadá…) deben ser 10 números más.';
+        return /(\d)\1{6}$/.test(n.d) ? 'Revisa el número, no parece real.' : '';
       }
       if (largo && !/^(3|6$|60)/.test(n.d) && !(escribiendo && /^(57?|0{1,2})$/.test(n.d))) return 'Debe empezar por 3 (celular) o 60 (fijo). Si es de otro país, escribe + y el código.';
+      // Celulares: 30 a 35. Fijos: 60 y el indicativo de la zona (601, 602, 604 a 608)
+      if (/^3[6-9]/.test(n.d) || /^60[039]/.test(n.d)) return 'Revisa los primeros números: no son de un celular ni de un fijo de Colombia.';
       if (largo > 10) return 'Le ' + (largo === 11 ? 'sobra 1 número' : 'sobran ' + (largo - 10) + ' números') + ': deben ser 10.';
       if (largo < 10) {
         var falta = (largo === 9 ? 'Falta 1 número' : 'Faltan ' + (10 - largo) + ' números');
         return escribiendo ? { pista: falta + '.' } : 'Número incompleto. ' + falta + ': deben ser 10.';
       }
-      return /^(\d)\1+$/.test(n.d) ? 'Revisa el número, no parece real.' : '';
+      return /(\d)\1{6}$/.test(n.d) ? 'Revisa el número, no parece real.' : '';
     },
     correo: function (v, escribiendo) {
       if (/\s/.test(v)) return 'El correo no lleva espacios.';
