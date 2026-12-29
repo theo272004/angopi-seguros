@@ -475,16 +475,16 @@
         if (largo > 15) return 'Le sobran números: revisa el número.';
         if (largo < 8) return escribiendo ? { pista: 'Escribe el número con el código del país.' } : 'El número está incompleto.';
         if (n.d.charAt(0) === '0') return 'Revisa el código del país: no empieza por 0.';
-        if (n.d.charAt(0) === '1' && largo !== 11) return largo < 11 && escribiendo ? { pista: 'Con el código 1 son 10 números más.' } : 'Con el código 1 (EE. UU., Canadá…) deben ser 10 números más.';
+        if (n.d.charAt(0) === '1' && largo !== 11) return largo < 11 && escribiendo ? { pista: 'Con el código 1 son 10 números más.' } : 'Con el código 1 son 10 números más.';
         return /(\d)\1{6}$/.test(n.d) ? 'Revisa el número, no parece real.' : '';
       }
-      if (largo && !/^(3|6$|60)/.test(n.d) && !(escribiendo && /^(57?|0{1,2})$/.test(n.d))) return 'Debe empezar por 3 (celular) o 60 (fijo). Si es de otro país, escribe + y el código.';
+      if (largo && !/^(3|6$|60)/.test(n.d) && !(escribiendo && /^(57?|0{1,2})$/.test(n.d))) return 'Empieza por 3 o 60. De otro país: + y código.';
       // Celulares: 30 a 35. Fijos: 60 y el indicativo de la zona (601, 602, 604 a 608)
-      if (/^3[6-9]/.test(n.d) || /^60[039]/.test(n.d)) return 'Revisa los primeros números: no son de un celular ni de un fijo de Colombia.';
+      if (/^3[6-9]/.test(n.d) || /^60[039]/.test(n.d)) return 'Revisa los primeros números.';
       if (largo > 10) return 'Le ' + (largo === 11 ? 'sobra 1 número' : 'sobran ' + (largo - 10) + ' números') + ': deben ser 10.';
       if (largo < 10) {
         var falta = (largo === 9 ? 'Falta 1 número' : 'Faltan ' + (10 - largo) + ' números');
-        return escribiendo ? { pista: falta + '.' } : 'Número incompleto. ' + falta + ': deben ser 10.';
+        return escribiendo ? { pista: falta + '.' } : falta + ': deben ser 10.';
       }
       return /(\d)\1{6}$/.test(n.d) ? 'Revisa el número, no parece real.' : '';
     },
@@ -497,7 +497,7 @@
       var msg = '';
       if (p.length < 2) msg = 'Le falta la @. Ejemplo: nombre@gmail.com';
       else if (!p[0]) msg = 'Falta lo que va antes de la @.';
-      else if (!dom) msg = 'Falta lo que va después de la @. Ejemplo: gmail.com';
+      else if (!dom) msg = 'Falta lo que va después de la @.';
       else if (dom.indexOf('.') < 0) msg = 'Falta el final del correo, como .com o .co.';
       else if (/\.(con|cmo|vom|comm|ocm)$/.test(dom)) msg = 'Revisa el final: ¿es .com?';
       else if (!/^([a-z0-9ñáéíóú]([a-z0-9ñáéíóú-]*[a-z0-9ñáéíóú])?\.)+[a-z]{2,}$/.test(dom) || /^\.|\.\.|\.$/.test(p[0])) msg = 'Revisa tu correo, parece que le falta algo.';
@@ -537,13 +537,13 @@
       var p = v.replace(/[\s-]/g, '').toUpperCase();
       if (/[^A-Z\d]/.test(p)) return 'La placa lleva solo letras y números.';
       if (escribiendo) return p.length > 6 && !/^SINPLACA/.test(p) ? 'Le sobran caracteres: la placa tiene 6.' : '';
-      return /^([A-Z]{3}\d{3}|[A-Z]{1,2}\d{4})$/.test(p) ? '' : 'Revisa la placa: son 3 letras y 3 números, como ABC123.';
+      return /^([A-Z]{3}\d{3}|[A-Z]{1,2}\d{4})$/.test(p) ? '' : 'Revisa la placa. Ejemplo: ABC123';
     },
     dinero: function (v, escribiendo) {
-      if (/[^\d\s.,$']/.test(v)) return 'Escribe solo el número, sin letras. Ejemplo: 250.000.000';
+      if (/[^\d\s.,$']/.test(v)) return 'Escribe solo el número, sin letras.';
       var n = Number(soloDigitos(v.replace(/,\d{1,2}$/, '')));
       if (!escribiendo && !/\d/.test(v)) return 'Escribe el valor en números.';
-      return !escribiendo && n > 0 && n < 10000 ? 'Escribe el valor completo en pesos, con todos los ceros. Ejemplo: 250.000.000' : '';
+      return !escribiendo && n > 0 && n < 10000 ? 'Escribe el valor con todos los ceros.' : '';
     },
     anio: function (v, escribiendo, box) {
       var tope = new Date().getFullYear() + 1;
@@ -564,7 +564,7 @@
       var msg = REGLAS.numero(v, escribiendo, box);
       if (msg || escribiendo || box.getAttribute('data-k') !== 'piso_apto') return msg;
       var pisos = box.parentNode.querySelector('[data-k="pisos_edificio"] input');
-      return pisos && pisos.value && Number(v) > Number(pisos.value) ? 'El edificio tiene ' + plural(Number(pisos.value), 'piso', 'pisos') + ': revisa el piso del apartamento.' : '';
+      return pisos && pisos.value && Number(v) > Number(pisos.value) ? 'El edificio tiene ' + plural(Number(pisos.value), 'piso', 'pisos') + '.' : '';
     },
   };
 
@@ -660,13 +660,13 @@
       });
       if (zona.querySelector('[name="autorizacion"]')) {
         var a = form.elements.autorizacion;
-        pintar('autorizacion', a.checked ? '' : 'Necesitamos tu autorización para enviar tu solicitud.');
+        pintar('autorizacion', a.checked ? '' : 'Marca la casilla para poder enviar.');
         if (!a.checked && !primero) primero = a;
         // Solo se pide si la persona llenó alguno de esos datos
         var s = form.elements.autorizacion_sensibles;
         if (s) {
           var falta = !s.closest('[data-sensibles]').hidden && !s.checked;
-          pintar('autorizacion_sensibles', falta ? 'Marca esta casilla o, si prefieres no autorizarlo, vuelve atrás y borra esos datos.' : '');
+          pintar('autorizacion_sensibles', falta ? 'Marca la casilla o borra ese dato atrás.' : '');
           if (falta && !primero) primero = s;
         }
       }
@@ -752,6 +752,29 @@
       status.textContent = '';
       return true;
     }
+    // Todos los pasos con el alto del más largo (contando las preguntas que aparecen según la respuesta)
+    function igualar() {
+      // En el celular no: los pasos cortos dejarían «Siguiente» muy abajo
+      if (!window.matchMedia('(min-width: 960px)').matches) { steps.forEach(function (st) { st.style.minHeight = ''; }); return; }
+      var ocultas = form.querySelectorAll('.field[hidden], [data-sensibles][hidden]');
+      var antes = steps.map(function (st) { return st.hidden; });
+      var max;
+      Array.prototype.forEach.call(ocultas, function (o) { o.hidden = false; });
+      steps.forEach(function (st) { st.style.minHeight = ''; st.hidden = true; });
+      var altos = steps.map(function (st) { st.hidden = false; var h = st.offsetHeight; st.hidden = true; return h; });
+      // Tope: lo que cabe en la ventana, para que los botones se vean. Solo un paso más largo que la pantalla lo supera.
+      var tarjeta = form.parentNode;
+      var css = getComputedStyle(tarjeta);
+      var resto = form.offsetHeight + parseFloat(css.paddingTop) + parseFloat(css.paddingBottom) + 2;
+      var arriba = tarjeta.getBoundingClientRect().top + window.pageYOffset;
+      var cabe = window.innerHeight - arriba - resto - 12;
+      max = Math.max.apply(null, altos);
+      if (max > cabe + 30) max = cabe; // por menos de 30 px solo se pierde el margen de abajo
+      steps.forEach(function (st, n) { st.hidden = antes[n]; st.style.minHeight = Math.max(max, altos[n]) + 'px'; });
+      Array.prototype.forEach.call(ocultas, function (o) { o.hidden = true; });
+    }
+    window.addEventListener('resize', igualar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(igualar);
     function show(i, inicial) {
       steps.forEach(function (st, n) { st.hidden = n !== i; });
       now = i;
