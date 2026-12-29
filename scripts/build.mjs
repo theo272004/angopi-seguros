@@ -560,6 +560,7 @@ function formField(f) {
   const reqAttr = f.required ? ' data-req="1"' : '';
   const hint = f.hint ? `<p class="field__hint" id="${id}-h">${esc(f.hint)}</p>` : '';
   const err = `<p class="field__error" data-error-for="${f.k}"></p>`;
+  const nota = `<div class="field__nota">${hint}${err}</div>`;
   const attrs = [
     f.rule ? ` data-rule="${f.rule}"` : '',
     f.min != null ? ` data-min="${f.min}"` : '',
@@ -574,12 +575,12 @@ function formField(f) {
   if (f.type === 'radio') {
     return `<fieldset class="field choice-grid" ${wrapAttrs}><legend>${lab}</legend>${f.options
       .map((o) => `<label class="choice"><input type="radio" name="${f.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`)
-      .join('')}${hint}${err}</fieldset>`;
+      .join('')}${nota}</fieldset>`;
   }
   if (f.type === 'checkbox') {
     return `<fieldset class="field choice-grid" ${wrapAttrs}><legend>${lab}</legend>${f.options
       .map((o) => `<label class="choice"><input type="checkbox" name="${f.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`)
-      .join('')}${hint}${err}</fieldset>`;
+      .join('')}${nota}</fieldset>`;
   }
   let control;
   if (f.type === 'textarea') {
@@ -597,7 +598,7 @@ function formField(f) {
     ].filter(Boolean).join(' ');
     control = `<input class="input" id="${id}" name="${f.k}" type="${type}" ${extra}${describe}${req}>`;
   }
-  return `<div class="field" ${wrapAttrs}><label for="${id}">${lab}</label>${control}${hint}${err}</div>`;
+  return `<div class="field" ${wrapAttrs}><label for="${id}">${lab}</label>${control}${nota}</div>`;
 }
 
 function formBody(def) {
@@ -613,7 +614,7 @@ function formBody(def) {
     )
     .join('');
   const sensitive = def.sensitiveNote
-    ? `<div data-sensibles="${def.sensitiveFields.join(',')}" hidden><label class="consent"><input type="checkbox" name="autorizacion_sensibles" data-label="Autorizó datos sensibles"><span>${esc(def.sensitiveNote)}</span></label><p class="field__error" data-error-for="autorizacion_sensibles"></p></div>`
+    ? `<div data-sensibles="${def.sensitiveFields.join(',')}" hidden><label class="consent"><input type="checkbox" name="autorizacion_sensibles" data-label="Autorizó datos sensibles"><span>${esc(def.sensitiveNote)}</span></label><div class="field__nota"><p class="field__error" data-error-for="autorizacion_sensibles"></p></div></div>`
     : '';
   const online = def.online ? `<a class="btn btn--light" href="{{link:${def.online.link}}}" target="_blank" rel="noopener">${esc(def.online.label)}{{icon:external:icon--sm}}</a>` : '';
   return `
@@ -643,15 +644,15 @@ function formBody(def) {
             <p class="cot-step__intro">Casi listo. Para enviar tu solicitud necesitamos tu autorización.</p>
             <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;height:0;overflow:hidden"><label>No llenar este campo<input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
             <label class="consent"><input type="checkbox" name="autorizacion" data-label="Autorizó tratamiento de datos"><span>Autorizo a Agencia de Seguros Angopi Ltda. a tratar mis datos personales para cotizar y gestionar mi seguro, según la <a href="{{root}}politica-de-datos/" target="_blank" rel="noopener">política de tratamiento de datos</a>. Puedo pedir que los actualicen o los eliminen escribiendo a {{site:email}}.</span></label>
-            <p class="field__error" data-error-for="autorizacion"></p>
+            <div class="field__nota"><p class="field__error" data-error-for="autorizacion"></p></div>
             ${sensitive}
           </section>
           <div class="cot-nav">
+            <p class="form-card__status" data-status role="status" aria-live="polite"></p>
             <button class="btn btn--outline" type="button" data-prev hidden>Atrás</button>
             <button class="btn btn--dark" type="button" data-next>Siguiente</button>
             <button class="btn btn--dark" type="submit" data-submit hidden>Enviar solicitud</button>
           </div>
-          <p class="form-card__status" data-status role="status" aria-live="polite"></p>
           <noscript><p class="notice">Este formulario necesita JavaScript. Escríbenos por <a href="{{wa:¡Hola! Quiero cotizar: ${esc(def.producto)}.}}">WhatsApp</a>.</p></noscript>
         </form>
         <div class="cot-done" data-done hidden tabindex="-1">
