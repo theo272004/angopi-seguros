@@ -415,17 +415,22 @@
     });
   });
 
-  // Flechas de la barra de seguros: mueven la lista casi una pantalla y se apagan al llegar al extremo
+  // Barra de seguros: si no caben todos, se reparten en grupos completos que llenan el ancho.
+  // Cada flecha pasa un grupo: ningún nombre queda cortado ni un seguro solo.
   each('.jump-bar .jump', function (lista) {
+    var items = Array.prototype.slice.call(lista.children);
     var caja = document.createElement('div');
     caja.className = 'jump-wrap';
+    var paginas = 1;
+    var anchoVentana = 0;
+    var pagina = function () { return Math.min(paginas - 1, Math.max(0, Math.round(lista.scrollLeft / (lista.clientWidth || 1)))); };
     var flecha = function (lado, nombre, trazo) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'jump-arrow';
       b.setAttribute('aria-label', nombre);
       b.innerHTML = '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + trazo + '"/></svg></span>';
-      b.addEventListener('click', function () { lista.scrollBy({ left: lado * lista.clientWidth * 0.8, behavior: calm ? 'auto' : 'smooth' }); });
+      b.addEventListener('click', function () { lista.scrollTo({ left: (pagina() + lado) * lista.clientWidth, behavior: calm ? 'auto' : 'smooth' }); });
       return b;
     };
     var antes = flecha(-1, 'Ver los seguros anteriores', 'm15 18-6-6 6-6');
@@ -435,18 +440,66 @@
     caja.appendChild(lista);
     caja.appendChild(despues);
     var estado = function () {
-      antes.disabled = lista.scrollLeft < 4;
-      despues.disabled = lista.scrollLeft + lista.clientWidth > lista.scrollWidth - 4;
+      antes.disabled = pagina() === 0;
+      despues.disabled = pagina() === paginas - 1;
+    };
+    // Reparte en n grupos seguidos lo más parejos posible; null si alguno no cabe o queda de a uno
+    var repartir = function (anchos, n, total) {
+      var mejor = null;
+      var probar = function (desde, faltan, cortes, lleno) {
+        if (mejor && lleno >= mejor.lleno) return;
+        if (!faltan) { if (desde === anchos.length) mejor = { lleno: lleno, cortes: cortes }; return; }
+        var suma = 0;
+        for (var k = desde; k < anchos.length; k++) {
+          suma += anchos[k];
+          if (suma > total) break;
+          if (k > desde) probar(k + 1, faltan - 1, cortes.concat([[desde, k + 1, suma]]), Math.max(lleno, suma));
+        }
+      };
+      probar(0, n, [], 0);
+      return mejor && mejor.cortes;
     };
     var medir = function () {
+      var actual = pagina();
       caja.classList.remove('is-larga');
-      caja.classList.toggle('is-larga', lista.scrollWidth > lista.clientWidth + 1);
+      items.forEach(function (li) { li.style.flex = ''; li.classList.remove('is-inicio'); });
+      paginas = 1;
+      if (lista.scrollWidth > lista.clientWidth + 1) {
+        caja.classList.add('is-larga', 'is-midiendo');
+        // Un nombre largo puede ir en dos líneas, pero sin partir palabras
+        var anchos = items.map(function (li) {
+          li.style.flex = '0 0 max-content';
+          var linea = li.getBoundingClientRect().width;
+          li.style.flex = '0 0 min-content';
+          var palabra = li.getBoundingClientRect().width;
+          return Math.max(44, Math.ceil(linea > 96 ? Math.max(palabra, linea * 0.62) : linea) + 2);
+        });
+        caja.classList.remove('is-midiendo');
+        var total = lista.clientWidth;
+        var grupos = null;
+        for (var n = 2; n <= items.length / 2 && !grupos; n++) grupos = repartir(anchos, n, total);
+        if (grupos) {
+          paginas = grupos.length;
+          grupos.forEach(function (g) {
+            var extra = (total - g[2]) / (g[1] - g[0]);
+            for (var k = g[0]; k < g[1]; k++) items[k].style.flex = '0 0 ' + (anchos[k] + extra).toFixed(3) + 'px';
+            items[g[0]].classList.add('is-inicio');
+          });
+        } else {
+          items.forEach(function (li) { li.style.flex = ''; });
+          paginas = Math.ceil(lista.scrollWidth / total);
+        }
+        lista.scrollLeft = Math.min(actual, paginas - 1) * total;
+      }
       estado();
     };
     medir();
     lista.addEventListener('scroll', estado, { passive: true });
-    window.addEventListener('resize', medir);
+    // En el celular la ventana cambia de alto al bajar: solo importa el ancho
+    window.addEventListener('resize', function () { if (window.innerWidth !== anchoVentana) { anchoVentana = window.innerWidth; medir(); } });
+    anchoVentana = window.innerWidth;
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+    window.addEventListener('load', medir);
   });
 
   // Medición de clics hacia proveedores, formularios, citas y WhatsApp (solo si Analytics está cargado)
