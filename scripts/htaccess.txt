@@ -6,7 +6,15 @@ RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteRule ^ https://www.angopi.co%{REQUEST_URI} [L,R=301]
 
 # Direcciones del sitio anterior que tienen equivalente en el nuevo
+# (301: le pasan a Google la posición de la página vieja. NE: conserva el # de la sección)
 RewriteRule ^contact\.html$ /contacto/ [L,R=301]
+RewriteRule ^spersonas\.html$ /personas/ [L,R=301]
+RewriteRule ^sempresas\.html$ /empresas/ [L,R=301]
+RewriteRule ^segurodearrendamiento\.html$ /arrendamiento/ [L,R=301]
+RewriteRule ^about\.html$ /#nosotros [L,NE,R=301]
+RewriteRule ^nosotros/?$ /#nosotros [L,NE,R=301]
+RewriteRule ^formatos(\.html|/)?$ /#recursos [L,NE,R=301]
+RewriteRule ^siniestros/?$ /contacto/ [L,R=301]
 
 # Una dirección que no existe muestra la página 404 (ya no el inicio)
 ErrorDocument 404 /404.html

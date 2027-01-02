@@ -430,6 +430,7 @@ function layout(meta, body, ctx) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${root}favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="${root}assets/img/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="${root}assets/img/icons/icon-192.png">
   <link rel="apple-touch-icon" href="${root}assets/img/icons/apple-touch-icon.png">
   <link rel="manifest" href="${root}site.webmanifest">
   <link rel="preload" href="${root}assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
