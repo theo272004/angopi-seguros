@@ -19,7 +19,8 @@ RewriteRule ^siniestros/?$ /contacto/ [L,R=301]
 # Las carpetas no muestran su lista de archivos (los archivos sí se abren)
 RewriteRule ^(assets|files|img)/(.*/)?$ - [F,L]
 # El WordPress de 2021 que quedó en old/ no se usa: se cierra al público (los archivos siguen en el servidor)
-RewriteRule ^old(/.*)?$ - [F,L]
+# (RedirectMatch y no RewriteRule: old/ tiene su propio .htaccess y anularía las reglas de aquí)
+RedirectMatch 403 ^/old(/.*)?$
 
 # Una dirección que no existe muestra la página 404 (ya no el inicio)
 ErrorDocument 404 /404.html
