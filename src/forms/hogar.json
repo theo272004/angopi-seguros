@@ -319,27 +319,5 @@
         }
       ]
     }
-  ],
-  "faqTitulo": [
-    "Seguro de hogar,",
-    "lo que conviene saber."
-  ],
-  "faq": [
-    [
-      "¿Qué cubre un seguro de hogar?",
-      "Según el plan, puede cubrir la vivienda y lo que tienes dentro frente a incendio, terremoto, daños por agua y robo. Muchos planes suman asistencias, como plomería o cerrajería."
-    ],
-    [
-      "¿Puedo tomarlo si vivo en arriendo?",
-      "Sí. Puedes asegurar tus cosas, como muebles y electrodomésticos, aunque la vivienda no sea tuya. Si eres dueño y la arriendas, mira el <a href=\"{{root}}arrendamiento/\">seguro de arrendamiento</a>."
-    ],
-    [
-      "Tengo un crédito de vivienda, ¿me sirve?",
-      "Cuéntanos con qué entidad y cuánto falta. El banco pide unos seguros mínimos, y revisamos contigo qué tienes cubierto y qué no, como tus muebles."
-    ],
-    [
-      "¿Cómo sé por cuánto asegurar mi casa?",
-      "La idea es que el valor alcance para reconstruir la vivienda y reponer tus cosas. Si aseguras por menos, la aseguradora puede pagarte solo una parte. Tu asesor te ayuda a calcularlo."
-    ]
   ]
 }

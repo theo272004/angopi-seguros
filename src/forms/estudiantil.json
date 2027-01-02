@@ -171,27 +171,5 @@
     }
   ],
   "sensitiveFields": ["est_nombre","est_tipo_id","est_documento","est_nacimiento","est_otros"],
-  "sensitiveNote": "Declaro que soy el padre, la madre o el representante legal del menor, o que cuento con su autorización, y autorizo el tratamiento de sus datos para cotizar este seguro, teniendo en cuenta el interés superior del menor.",
-  "faqTitulo": [
-    "Seguro estudiantil,",
-    "lo que conviene saber."
-  ],
-  "faq": [
-    [
-      "¿Qué cubre el seguro estudiantil?",
-      "Está pensado para accidentes del estudiante. Según el plan, puede cubrir gastos médicos por accidente, incapacidad y fallecimiento."
-    ],
-    [
-      "¿Para quién es?",
-      "Para niños, niñas y jóvenes de colegio, y para estudiantes de universidad. Lo puede tomar el padre, la madre, un abuelo u otro familiar."
-    ],
-    [
-      "¿Reemplaza a la EPS?",
-      "No. La EPS se mantiene. El seguro estudiantil es un respaldo adicional si ocurre un accidente."
-    ],
-    [
-      "¿Puedo asegurar a varios hijos?",
-      "Sí. En el formulario hay un espacio para agregar otros estudiantes y te los cotizamos juntos."
-    ]
-  ]
+  "sensitiveNote": "Declaro que soy el padre, la madre o el representante legal del menor, o que cuento con su autorización, y autorizo el tratamiento de sus datos para cotizar este seguro, teniendo en cuenta el interés superior del menor."
 }

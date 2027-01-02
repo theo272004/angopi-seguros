@@ -147,27 +147,5 @@
     }
   ],
   "sensitiveFields": ["eps","plan_actual","plan_cual"],
-  "sensitiveNote": "Entiendo que la EPS y mi plan de salud son datos sensibles, que responderlos es opcional y que los usarán solo para cotizar mi seguro.",
-  "faqTitulo": [
-    "Seguro de salud,",
-    "lo que conviene saber."
-  ],
-  "faq": [
-    [
-      "¿El seguro de salud reemplaza a la EPS?",
-      "No. La EPS es obligatoria y la sigues teniendo. El seguro de salud es voluntario y se suma a ella para darte más opciones de médicos, clínicas y servicios, según el plan."
-    ],
-    [
-      "¿De qué depende el precio?",
-      "De la edad de cada persona, de cuántas personas aseguras, de las coberturas y de la red de clínicas que elijas. También cuenta tu estado de salud."
-    ],
-    [
-      "¿Qué pasa si ya tengo una enfermedad?",
-      "Debes contarlo al solicitar el seguro. La aseguradora revisa el caso y te dice si la cubre, con qué condiciones o si la excluye. Si no lo declaras, podrías quedarte sin cobertura."
-    ],
-    [
-      "¿Puedo asegurar a mi familia?",
-      "Sí. Cuéntanos quiénes son y comparamos planes individuales y familiares."
-    ]
-  ]
+  "sensitiveNote": "Entiendo que la EPS y mi plan de salud son datos sensibles, que responderlos es opcional y que los usarán solo para cotizar mi seguro."
 }

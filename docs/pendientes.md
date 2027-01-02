@@ -47,3 +47,7 @@
 - Tarifas SOAT: cada enero, crear `src/data/tarifas-soat-<año>.json` con la circular de la Superfinanciera, apuntar `scripts/tarifas-soat.mjs` a ese archivo y cambiar el año en portada, Personas y pie de página.
 - `.htaccess` cierra `old/` (WordPress de 2021) y los listados de carpetas. El hosting aún debe retirar `old/` del servidor.
 - Si se agrega un servicio externo (chat, mapa, video), hay que autorizar su dominio en la CSP de `scripts/htaccess.txt`.
+
+## Por autorizar con Angopi (retirado de la web el 2 ene 2027)
+- Página «Póliza de cumplimiento» y preguntas frecuentes de cotizadores, Contacto, Arrendamiento y SOAT. Los textos quedaron en el commit `d6722b5`.
+- Regla: no se publica ninguna página ni texto nuevo sin propuesta y autorización de Angopi.

@@ -117,27 +117,5 @@
     }
   ],
   "sensitiveFields": ["eps"],
-  "sensitiveNote": "Entiendo que la EPS es un dato sensible, que responderla es opcional y que la usarán solo para cotizar mi seguro.",
-  "faqTitulo": [
-    "Seguro de vida,",
-    "lo que conviene saber."
-  ],
-  "faq": [
-    [
-      "¿Qué cubre un seguro de vida?",
-      "Le entrega un dinero a las personas que tú elijas si llegas a faltar. Según el plan, también puede incluir invalidez, enfermedades graves o accidentes."
-    ],
-    [
-      "¿A quién puedo dejar como beneficiario?",
-      "A quien tú decidas: tu pareja, tus hijos, tus papás u otra persona. También eliges qué porcentaje recibe cada uno y lo puedes cambiar después."
-    ],
-    [
-      "¿Por cuánto debería asegurarme?",
-      "Piensa en cuánto necesitaría tu familia para vivir unos años sin tus ingresos y en las deudas que dejarías. Con eso, tu asesor te propone un valor que puedas pagar."
-    ],
-    [
-      "¿De qué depende el precio?",
-      "De tu edad, tu ocupación, tu estado de salud, el valor asegurado y las coberturas que sumes."
-    ]
-  ]
+  "sensitiveNote": "Entiendo que la EPS es un dato sensible, que responderla es opcional y que la usarán solo para cotizar mi seguro."
 }

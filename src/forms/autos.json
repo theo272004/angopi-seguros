@@ -111,27 +111,5 @@
         }
       ]
     }
-  ],
-  "faqTitulo": [
-    "Seguro de carro,",
-    "sin letra enredada."
-  ],
-  "faq": [
-    [
-      "¿Qué diferencia hay entre el SOAT y el seguro de carro?",
-      "El SOAT es obligatorio y solo atiende a las personas heridas o fallecidas en un accidente. El seguro de carro es voluntario y, según el plan, responde por los daños a otros, los daños de tu carro y el robo. Mira también <a href=\"{{root}}tarifas-soat/\">cuánto cuesta el SOAT en 2027</a>."
-    ],
-    [
-      "¿De qué depende el precio del seguro?",
-      "De la marca, el modelo y el valor del carro, la ciudad donde circula, la edad de quien conduce y las coberturas que elijas. Por eso comparamos varias aseguradoras con tus datos."
-    ],
-    [
-      "¿Qué necesito para cotizar mi seguro de carro?",
-      "Tu nombre, un celular, tu correo, la fecha de nacimiento, la placa, la marca, el modelo y la ciudad donde circula."
-    ],
-    [
-      "¿Qué es el deducible?",
-      "Es la parte del daño que pagas tú cuando usas el seguro; el resto lo paga la aseguradora, según tu póliza. Un seguro más barato puede tener un deducible más alto, así que conviene comparar las dos cosas."
-    ]
   ]
 }
