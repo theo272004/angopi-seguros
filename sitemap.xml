@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://theo272004.github.io/angopi-seguros/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://theo272004.github.io/angopi-seguros/arrendamiento/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://theo272004.github.io/angopi-seguros/contacto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://theo272004.github.io/angopi-seguros/cotizar/autos/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://theo272004.github.io/angopi-seguros/cotizar/estudiantil/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://theo272004.github.io/angopi-seguros/cotizar/hogar/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://theo272004.github.io/angopi-seguros/cotizar/salud/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://theo272004.github.io/angopi-seguros/cotizar/vida/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://theo272004.github.io/angopi-seguros/empresas/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://theo272004.github.io/angopi-seguros/personas/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://theo272004.github.io/angopi-seguros/politica-de-datos/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://theo272004.github.io/angopi-seguros/tarifas-soat/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/arrendamiento/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/contacto/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/cotizar/autos/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/cotizar/estudiantil/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/cotizar/hogar/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/cotizar/salud/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/cotizar/vida/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/empresas/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/personas/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/politica-de-datos/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/poliza-de-cumplimiento/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theo272004.github.io/angopi-seguros/tarifas-soat/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

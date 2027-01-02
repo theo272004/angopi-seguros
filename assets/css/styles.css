@@ -845,9 +845,12 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 /* Entrada de la portada */
-@keyframes hero-zoom { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+/* Sin opacidad: la foto principal se ve apenas llega, no espera a la animación */
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes rise-foto { from { transform: translateY(32px); } to { transform: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
 .hero-in { animation: rise 0.9s var(--ease-k) both; }
+.lhero__media.hero-in { animation-name: rise-foto; }
 .hero-v__copy .hero-in:nth-child(2) { animation-delay: 0.08s; }
 .hero-v__copy .hero-in:nth-child(3) { animation-delay: 0.16s; }
 .hero-v__copy .hero-in:nth-child(4) { animation-delay: 0.24s; }
@@ -1424,7 +1427,7 @@ html:not(.has-tabs) .services__stage .arrow { display: none; }
 }
 
 /* Portada: el H1 termina con «Agencia de seguros en Barranquilla», en una línea pequeña debajo de la frase grande (para Google) */
-.hero-v h1 .hero-v__kw { display: block; margin-top: 18px; font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem); font-weight: 700; line-height: 1.3; letter-spacing: 0; color: var(--blue); }
+.hero-v h1 .hero-v__kw { display: block; margin-top: 18px; font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem); font-weight: 700; line-height: 1.3; letter-spacing: 0; color: #1a62c4; }
 /* Los nombres de los seguros son títulos (h4) sin cambiar cómo se ven */
 h4.svc__kicker { letter-spacing: 0; }
 
@@ -1533,7 +1536,7 @@ h4.svc__kicker { letter-spacing: 0; }
   .lhero--contact .lhero__grid { grid-template-columns: 0.92fr 1.08fr; align-items: start; }
 }
 .lhero h1 { font-size: clamp(2.2rem, 1.5rem + 2.2vw, 3.3rem); line-height: 1.05; letter-spacing: -0.015em; }
-.lhero__kw { display: block; margin-top: 14px; font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem); font-weight: 700; line-height: 1.3; letter-spacing: 0; color: var(--blue); }
+.lhero__kw { display: block; margin-top: 14px; font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem); font-weight: 700; line-height: 1.3; letter-spacing: 0; color: #1a62c4; }
 .lhero .lead { margin-top: 20px; font-size: var(--fs-md); max-width: 36rem; }
 .lhero__copy .hero-in:nth-child(2) { animation-delay: 0.08s; }
 .lhero__copy .hero-in:nth-child(3) { animation-delay: 0.16s; }
@@ -1903,10 +1906,10 @@ html:not(.js) .quoter__wait { display: none; }
 #para-quien .house--una img { position: absolute; inset: auto; left: -8%; top: -12%; width: 110%; height: 112%; }
 #para-quien .why__media { padding-top: 5%; }
 
-/* Las capas de una misma foto esperan a estar todas cargadas y aparecen a la vez */
-.js [data-juntas] img { opacity: 0; transition: opacity 0.6s var(--ease-k); }
-.js [data-juntas].is-lista img { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .js [data-juntas] img { transition: none; } }
+/* La foto de fondo se ve de una vez; la línea y el recorte que van encima esperan a estar cargados y aparecen a la vez */
+.js [data-juntas] .hero-v__front { opacity: 0; transition: opacity 0.6s var(--ease-k); }
+.js [data-juntas].is-lista .hero-v__front { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .js [data-juntas] .hero-v__front { transition: none; } }
 
 /* Cotizadores propios por pasos */
 .cot-card { padding: clamp(20px, 1rem + 1.6vw, 36px); }

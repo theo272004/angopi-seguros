@@ -1,5 +1,6 @@
 // Verificación antes de publicar: `node scripts/build.mjs --prod && node scripts/verificar.mjs`
 // Falla (código 1) si hay enlaces internos rotos, formularios mal armados o restos de la vista previa en producción.
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -71,6 +72,13 @@ for (const f of readdirSync(dirForms).filter((x) => x.endsWith('.json'))) {
   else if (!readFileSync(page, 'utf8').includes('name="autorizacion"')) errores.push(`${f}: la página no tiene la casilla de autorización`);
   const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   if (!sm.includes(def.path)) errores.push(`${f}: falta en el sitemap`);
+}
+
+// La política de contenido debe autorizar cada script escrito dentro de las páginas
+const ht = readFileSync(join(DIST, '.htaccess'), 'utf8');
+if (ht.includes('{{')) errores.push('.htaccess: quedó un marcador sin resolver');
+for (const m of readFileSync(join(DIST, 'index.html'), 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+  if (!ht.includes(createHash('sha256').update(m[1]).digest('base64'))) errores.push('.htaccess: la CSP bloquearía un script de la portada');
 }
 
 // 3) Pendientes de configuración (avisos, no bloquean)

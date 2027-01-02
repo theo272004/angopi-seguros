@@ -46,3 +46,13 @@ jobs:
           # Solo sube lo que cambió y nunca borra lo que no subió él (correo, cgi-bin, la landing de WordPress).
           dangerous-clean-slate: false
           dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.ensayo }}
+      # Avisa a Bing y a los buscadores que usan IndexNow (Copilot y otras IA se apoyan en Bing).
+      # Si falla, la publicación ya quedó hecha: por eso no detiene nada.
+      - name: Avisar a los buscadores (IndexNow)
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.ensayo) }}
+        continue-on-error: true
+        run: |
+          CLAVE=$(basename "$(grep -lE '^[0-9a-f]{32}$' dist/*.txt | head -1)" .txt)
+          URLS=$(grep -oE '<loc>[^<]+' dist/sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s .)
+          jq -n --arg k "$CLAVE" --argjson u "$URLS" '{host:"www.angopi.co",key:$k,keyLocation:("https://www.angopi.co/"+$k+".txt"),urlList:$u}' \
+            | curl -sS -o /dev/null -w 'IndexNow: HTTP %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @- https://api.indexnow.org/indexnow

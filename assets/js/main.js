@@ -3,7 +3,7 @@
 
   var WHATSAPP = '573013631792';
 
-  // Portadas con varias capas (foto + recorte): se muestran cuando todas cargaron, nunca una después de otra
+  // Portada: el recorte y la línea se muestran cuando foto y recorte cargaron; la foto de fondo no espera
   Array.prototype.forEach.call(document.querySelectorAll('[data-juntas]'), function (caja) {
     var fotos = Array.prototype.slice.call(caja.querySelectorAll('img'));
     var lista = function () { caja.classList.add('is-lista'); };
@@ -502,13 +502,23 @@
     window.addEventListener('load', medir);
   });
 
-  // Medición de clics hacia proveedores, formularios, citas y WhatsApp (solo si Analytics está cargado)
+  // Medición de clics (solo si Analytics está cargado). Los que significan «alguien quiso hablar con Angopi»
+  // usan los nombres que cuenta Kaiva OS: contacto_whatsapp, contacto_correo y contact (teléfono).
+  // El resto (proveedor, cita, formulario) queda como clic_<tipo>.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[data-tipo]');
+    var a = e.target.closest && e.target.closest('a[href]');
     if (!a || typeof window.gtag !== 'function') return;
+    var tipo = a.getAttribute('data-tipo');
+    var evento = tipo ? 'clic_' + tipo : '';
+    if (/^https:\/\/wa\.me\//.test(a.href)) {
+      // Después de enviar el formulario ya se contó como contacto: no se cuenta dos veces
+      evento = a.closest('[data-done]') ? 'clic_whatsapp' : 'contacto_whatsapp';
+    } else if (/^mailto:/.test(a.href)) evento = 'contacto_correo';
+    else if (/^tel:/.test(a.href)) evento = 'contact';
+    if (!evento) return;
     var destino = '';
     try { destino = new URL(a.href).hostname; } catch (err) { /* sin destino */ }
-    window.gtag('event', 'clic_' + a.getAttribute('data-tipo'), {
+    window.gtag('event', evento, {
       destino: destino, texto: (a.textContent || '').trim().slice(0, 60), pagina: location.pathname,
     });
   });
@@ -921,7 +931,7 @@
           form.hidden = true;
           done.hidden = false;
           done.focus();
-          if (typeof window.gtag === 'function') window.gtag('event', 'solicitud_enviada', { formulario: payload.formulario });
+          if (!payload.trampa && typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { formulario: payload.formulario, pagina: location.pathname });
         })
         .catch(fallo);
     });
@@ -973,6 +983,7 @@
       }
 
       var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
+      if (!trampa && typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { formulario: 'contacto', pagina: location.pathname });
       if (status) status.textContent = 'Abriendo WhatsApp con tu mensaje…';
       window.open(url, '_blank', 'noopener');
     });

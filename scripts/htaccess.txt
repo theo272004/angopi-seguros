@@ -16,6 +16,11 @@ RewriteRule ^nosotros/?$ /#nosotros [L,NE,R=301]
 RewriteRule ^formatos(\.html|/)?$ /#recursos [L,NE,R=301]
 RewriteRule ^siniestros/?$ /contacto/ [L,R=301]
 
+# Las carpetas no muestran su lista de archivos (los archivos sí se abren)
+RewriteRule ^(assets|files|img)/(.*/)?$ - [F,L]
+# El WordPress de 2021 que quedó en old/ no se usa: se cierra al público (los archivos siguen en el servidor)
+RewriteRule ^old(/.*)?$ - [F,L]
+
 # Una dirección que no existe muestra la página 404 (ya no el inicio)
 ErrorDocument 404 /404.html
 DirectoryIndex index.html
@@ -38,6 +43,17 @@ DirectoryIndex index.html
   ExpiresByType application/javascript "access plus 1 month"
 </IfModule>
 <IfModule mod_headers.c>
+  # Protecciones del navegador
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Qué puede cargar cada página nuestra (las viejas, como pagos.html, no la llevan).
+  # Las huellas las pone scripts/build.mjs. cdn.arriendy.com es el cotizador de SURA.
+  <FilesMatch "^(index|404)\.html$">
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' {{huellas}} https://www.googletagmanager.com https://cdn.arriendy.com; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self'; upgrade-insecure-requests"
+  </FilesMatch>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>

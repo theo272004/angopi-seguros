@@ -41,3 +41,9 @@
 - El botón «Comprar mi SOAT» abre `angopi.co.agentemotor.com`, plataforma de un tercero con login propio; no se puede editar ni integrar. Por ahora se deja así.
 - Más adelante: preguntar a Agente Motor si permite logo y colores de Angopi o un subdominio propio (p. ej. `soat.angopi.co`, que crearía Ronald en el cPanel). Si no, evaluar que un asesor gestione el SOAT con formulario propio.
 - [x] Fotos: Sarah puso los créditos (licencia gratuita con atribución). Falta confirmar que ninguna sea «Premium» en Magnific.
+
+## Medición, buscadores e IA (2 ene 2027)
+- La web avisa a Analytics con los nombres que cuenta Kaiva OS: `generate_lead` (formulario enviado), `contacto_whatsapp`, `contacto_correo` y `contact` (llamada). Falta marcarlos como **eventos clave** en Analytics (propiedad de Angopi → Administrar → Eventos clave); solo cuentan desde ese día.
+- Tarifas SOAT: cada enero, crear `src/data/tarifas-soat-<año>.json` con la circular de la Superfinanciera, apuntar `scripts/tarifas-soat.mjs` a ese archivo y cambiar el año en portada, Personas y pie de página.
+- `.htaccess` cierra `old/` (WordPress de 2021) y los listados de carpetas. El hosting aún debe retirar `old/` del servidor.
+- Si se agrega un servicio externo (chat, mapa, video), hay que autorizar su dominio en la CSP de `scripts/htaccess.txt`.

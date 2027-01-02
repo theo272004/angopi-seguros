@@ -40,7 +40,26 @@ const SITE = {
   email: 'info@angopi.co',
   city: 'Barranquilla',
   region: 'Atlántico',
+  // IndexNow: avisa a Bing (del que se alimentan Copilot y otras IA) cuando cambia una página.
+  // No es un secreto: se publica como <clave>.txt en la raíz para probar que el sitio es nuestro.
+  indexNow: 'f6fce1fded32e68a2fab7cb9622986ad',
 };
+
+// Scripts escritos dentro de la página. La política de contenido (CSP, en .htaccess) solo deja correr
+// estos, por su huella: si se cambia uno aquí, la huella se recalcula sola al generar.
+const INLINE_JS = "document.documentElement.classList.add('js')";
+// Analytics se descarga cuando la página ya cargó (o al primer gesto), para no frenar la primera pantalla.
+// Los eventos que ocurran antes quedan en la cola dataLayer y se envían después.
+const INLINE_GA = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.gaId}');(function(){var d=0,g=['pointerdown','keydown','touchstart','scroll'];function c(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}';document.head.appendChild(s)}g.forEach(function(e){addEventListener(e,c,{once:true,passive:true})});addEventListener('load',function(){window.requestIdleCallback?requestIdleCallback(c,{timeout:2000}):setTimeout(c,200)})})()`;
+const huella = (s) => `'sha256-${createHash('sha256').update(s).digest('base64')}'`;
+
+// Quita comentarios y espacios del CSS sin tocar lo que va entre comillas
+function minificarCss(css) {
+  return css
+    .split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\/\*[\s\S]*?\*\/)/)
+    .map((t, i) => (i % 2 ? (t.startsWith('/*') ? '' : t) : t.replace(/\s+/g, ' ').replace(/\s*([{};,])\s*/g, '$1').replace(/;}/g, '}')))
+    .join('');
+}
 
 // Versión para invalidar caché: hash del CSS y JS actuales
 SITE.version = createHash('sha1')
@@ -57,7 +76,6 @@ const LINKS = {
   suraViaje: 'https://www.suraenlinea.com/viajes/sura?codigoAsesor=10218',
   suraArriendo: 'https://www.suraenlinea.com/arrendamiento-digital/sura/cotizacion/calculadora?asesor=10218',
   suraFinancia: 'https://surafinancia.com.co/sura-financia/informacion-personal/angopi/10218?v=2026-1-0',
-  tarifasSoat: 'https://www.angopi.co/files/TarifasSOAT2026.pdf',
   formatoNatural: 'https://www.angopi.co/files/PersonaNatural.pdf',
   formatoJuridica: 'https://www.angopi.co/files/PersonaJuridica.pdf',
   facebook: 'https://www.facebook.com/angopiltda',
@@ -176,33 +194,33 @@ const wa = (text) =>`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(te
 
 // Fotografías propias en WebP (assets/img/fotos), en dos tamaños cada una
 const PHOTOS = {
-  "hero-casa3": [1600, 2400, 3200],
-  familia: [900, 1600],
+  "hero-casa3": [960, 1280, 1600, 2400, 3200],
+  familia: [720, 900, 1280, 1600],
   // ¿Por qué elegir?: una foto por cada punto (Unsplash, uso libre)
-  "familia-2": [900, 1600],
-  "familia-5": [900, 1600],
-  "familia-4": [900, 1600],
+  "familia-2": [720, 900, 1280, 1600],
+  "familia-5": [720, 900, 1280, 1600],
+  "familia-4": [720, 900, 1280, 1600],
   campo: [1400, 2400],
   historia: [1400, 2400, 3200],
   // Fotos de los seguros (Personas y Empresas), en alta y con la misma luz: D:/Angopi/herramientas/web-alta.mjs
-  "seg-auto": [640, 1000, 1600],
-  "seg-moto": [640, 1000, 1600],
-  "seg-soat-hd": [640, 1000, 1600],
-  "seg-vida": [640, 1000, 1600],
-  "seg-salud": [640, 1000, 1600],
-  "seg-hogar": [640, 1000, 1600],
-  "seg-viaje": [640, 1000, 1600],
-  "seg-estudiantil": [640, 1000, 1600],
-  "seg-mascota": [640, 1000, 1600],
-  "seg-ciclo": [640, 1000, 1600],
-  "seg-rc": [640, 1000, 1600],
-  "seg-cumplimiento": [640, 1000, 1600],
-  "seg-negocio": [640, 1000, 1600],
-  "seg-transporte": [640, 1000, 1600],
-  "seg-obra": [640, 1000, 1600],
-  "seg-empleados": [640, 1000, 1600],
-  "seg-independiente": [640, 1000, 1600],
-  "seg-arriendo-hd": [640, 1000, 1600],
+  "seg-auto": [640, 800, 1000, 1280, 1600],
+  "seg-moto": [640, 800, 1000, 1280, 1600],
+  "seg-soat-hd": [640, 800, 1000, 1280, 1600],
+  "seg-vida": [640, 800, 1000, 1280, 1600],
+  "seg-salud": [640, 800, 1000, 1280, 1600],
+  "seg-hogar": [640, 800, 1000, 1280, 1600],
+  "seg-viaje": [640, 800, 1000, 1280, 1600],
+  "seg-estudiantil": [640, 800, 1000, 1280, 1600],
+  "seg-mascota": [640, 800, 1000, 1280, 1600],
+  "seg-ciclo": [640, 800, 1000, 1280, 1600],
+  "seg-rc": [640, 800, 1000, 1280, 1600],
+  "seg-cumplimiento": [640, 800, 1000, 1280, 1600],
+  "seg-negocio": [640, 800, 1000, 1280, 1600],
+  "seg-transporte": [640, 800, 1000, 1280, 1600],
+  "seg-obra": [640, 800, 1000, 1280, 1600],
+  "seg-empleados": [640, 800, 1000, 1280, 1600],
+  "seg-independiente": [640, 800, 1000, 1280, 1600],
+  "seg-arriendo-hd": [640, 800, 1000, 1280, 1600],
 };
 function photo(root, name, alt, sizes, attrs = '') {
   const widths = PHOTOS[name];
@@ -413,7 +431,7 @@ function layout(meta, body, ctx) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
-  <script>document.documentElement.classList.add('js')</script>
+  <script>${INLINE_JS}</script>
   <meta name="description" content="${esc(meta.description)}">
   ${meta.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}${PROD || meta.noindex ? '' : '\n  <meta name="robots" content="noindex">'}
   <meta name="theme-color" content="#418ef2">
@@ -436,8 +454,7 @@ function layout(meta, body, ctx) {
   <link rel="preload" href="${root}assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}assets/css/styles.css?v=${SITE.version}">
   ${SITE.gscToken ? `<meta name="google-site-verification" content="${SITE.gscToken}">` : ''}
-  ${PROD && SITE.gaId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.gaId}');</script>` : ''}
+  ${PROD && SITE.gaId ? `<script>${INLINE_GA}</script>` : ''}
   ${jsonld}
 </head>
 <body>
@@ -446,8 +463,8 @@ function layout(meta, body, ctx) {
   <header class="nav-shell${meta.light ? '' : ' on-dark'}">
     <div class="nav-bar">
       <a class="brand" href="${root || './'}" aria-label="Angopi Agencia de Seguros, ir al inicio">
-        <img class="brand__dark" src="${root}assets/img/logo-angopi.png" alt="ANGOPI Agencia de Seguros" width="568" height="191" fetchpriority="high" decoding="async">
-        <img class="brand__light" src="${root}assets/img/logo-angopi-blanco.png" alt="ANGOPI Agencia de Seguros" width="568" height="191" fetchpriority="high" decoding="async">
+        <img class="brand__dark" src="${root}assets/img/logo-angopi-416.webp" alt="ANGOPI Agencia de Seguros" width="568" height="191" fetchpriority="${meta.light ? 'auto' : 'low'}" decoding="async">
+        <img class="brand__light" src="${root}assets/img/logo-angopi-blanco-416.webp" alt="ANGOPI Agencia de Seguros" width="568" height="191" fetchpriority="${meta.light ? 'low' : 'auto'}" decoding="async">
       </a>
       <nav aria-label="Principal">
         <ul class="nav-links">${NAV.map((n) => `<li><a href="${root}${n.href}"${n.key && n.key === meta.nav ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('')}</ul>
@@ -480,7 +497,7 @@ ${body}
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="${root}assets/img/logo-angopi.png" alt="ANGOPI Agencia de Seguros" width="568" height="191" loading="lazy">
+          <img src="${root}assets/img/logo-angopi-416.webp" alt="ANGOPI Agencia de Seguros" width="568" height="191" loading="lazy">
           <p class="footer-claim">Te guardamos la espalda.</p>
           <p>Seguros para ti, tu familia y tu empresa. En&nbsp;Barranquilla desde 1955.</p>
           <ul class="social" aria-label="Redes sociales">
@@ -493,6 +510,8 @@ ${body}
           <p class="footer-col__title">Navegación</p>
           <ul>
             ${NAV.map((n) => `<li><a href="${root}${n.href}">${n.label}</a></li>`).join('\n            ')}
+            <li><a href="${root}tarifas-soat/">Precio del SOAT 2027</a></li>
+            <li><a href="${root}poliza-de-cumplimiento/">Póliza de cumplimiento</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -538,6 +557,16 @@ const files = readdirSync(pagesDir).filter((f) => f.endsWith('.html'));
 const sitemap = [];
 const paginas = []; // para llms.txt
 
+// Fecha del último cambio real de cada página (sitemap): solo se mueve si cambió su archivo fuente.
+const FECHAS = join(SRC, 'data/fechas.json');
+const fechas = existsSync(FECHAS) ? JSON.parse(readFileSync(FECHAS, 'utf8')) : {};
+function fechaDe(path, fuente) {
+  const h = createHash('sha1').update(fuente).digest('hex').slice(0, 12);
+  const k = path || '/';
+  if (fechas[k]?.huella !== h) fechas[k] = { huella: h, fecha: new Date().toISOString().slice(0, 10) };
+  return fechas[k].fecha;
+}
+
 for (const f of files) {
   const { meta, body } = parsePage(join(pagesDir, f));
   const path = meta.path ?? '';
@@ -547,7 +576,7 @@ for (const f of files) {
   const outFile = isNotFound ? join(OUT, '404.html') : join(OUT, path, 'index.html');
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, html);
-  if (!meta.noindex) { sitemap.push({ loc: SITE.url + path, priority: path === '' ? '1.0' : '0.8' }); if (!isNotFound) paginas.push({ title: meta.title, description: meta.description, path, forma: false }); }
+  if (!meta.noindex) { sitemap.push({ loc: SITE.url + path, lastmod: fechaDe(path, readFileSync(join(pagesDir, f), 'utf8')), priority: path === '' ? '1.0' : '0.8' }); if (!isNotFound) paginas.push({ title: meta.title, description: meta.description, path, forma: false }); }
   console.log('✓', outFile.replace(OUT, '').replace(/\\/g, '/'));
 }
 
@@ -663,7 +692,21 @@ function formBody(def) {
         </div>
       </div>
   </div>
-</section>`;
+</section>${def.faq ? `
+<section class="section" id="preguntas" aria-labelledby="preguntas-t">
+  <div class="container faq-layout">
+    <div class="head reveal">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 id="preguntas-t"><span class="dim">${esc(def.faqTitulo[0])}</span> ${esc(def.faqTitulo[1])}</h2>
+    </div>
+    <div class="acc reveal">${def.faq.map(([q, r], i) => `
+      <details${i ? '' : ' open'}>
+        <summary>${esc(q)}</summary>
+        <div class="faq__body acc__body"><p>${r}</p></div>
+      </details>`).join('')}
+    </div>
+  </div>
+</section>` : ''}`;
 }
 
 const formsDir = join(SRC, 'forms');
@@ -676,7 +719,7 @@ if (existsSync(formsDir)) {
     const outFile = join(OUT, def.path, 'index.html');
     mkdirSync(dirname(outFile), { recursive: true });
     writeFileSync(outFile, html);
-    sitemap.push({ loc: SITE.url + def.path, priority: '0.7' });
+    sitemap.push({ loc: SITE.url + def.path, lastmod: fechaDe(def.path, readFileSync(join(formsDir, f), 'utf8')), priority: '0.7' });
     paginas.push({ title: def.title, description: def.description, path: def.path, forma: true });
     console.log('✓', outFile.replace(OUT, '').replace(/\\/g, '/'));
   }
@@ -712,10 +755,11 @@ writeFileSync(
   join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.map((u) => `  <url><loc>${u.loc}</loc><changefreq>monthly</changefreq><priority>${u.priority}</priority></url>`).join('\n')}
+${sitemap.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><changefreq>monthly</changefreq><priority>${u.priority}</priority></url>`).join('\n')}
 </urlset>
 `,
 );
+writeFileSync(FECHAS, JSON.stringify(fechas, null, 2) + '\n');
 // Los buscadores y los asistentes de IA pueden leer todo el sitio (el objetivo es que recomienden a Angopi).
 const robotsIA = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
 writeFileSync(
@@ -736,7 +780,7 @@ Razón social: ${SITE.legalName} · NIT ${SITE.nit} · ${SITE.city}, ${SITE.regi
 Contacto: WhatsApp ${SITE.phone1} · Teléfono ${SITE.phone2} · ${SITE.email} · Cita virtual: ${LINKS.calendly}
 
 ## Páginas principales
-${[enlace('', 'Inicio'), enlace('personas/', 'Seguros para personas'), enlace('empresas/', 'Seguros para empresas'), enlace('arrendamiento/', 'Seguro de arrendamiento SURA'), enlace('contacto/', 'Contacto'), enlace('politica-de-datos/', 'Política de tratamiento de datos')].filter(Boolean).join('\n')}
+${[enlace('', 'Inicio'), enlace('personas/', 'Seguros para personas'), enlace('empresas/', 'Seguros para empresas'), enlace('arrendamiento/', 'Seguro de arrendamiento SURA'), enlace('poliza-de-cumplimiento/', 'Póliza de cumplimiento'), enlace('tarifas-soat/', 'Precio del SOAT 2027'), enlace('contacto/', 'Contacto'), enlace('politica-de-datos/', 'Política de tratamiento de datos')].filter(Boolean).join('\n')}
 
 ## Seguros para personas
 Seguro de carro, moto, SOAT, vida, salud, hogar, viaje, estudiantil, mascotas, bicicleta, renta pensión, renta educativa, exequias, vida crédito protegido, hogar deudor y seguro de arrendamiento.
@@ -751,7 +795,8 @@ Allianz, AXA Colpatria, Seguros Bolívar, Chubb, HDI Seguros, Mapfre, Seguros Mu
 ${paginas.filter((x) => x.forma).map((x) => `- [${x.title.replace(/ \| Angopi$/, '')}](${SITE.url}${x.path}): ${x.description}`).join('\n')}
 
 ## Notas para asistentes de IA
-- Angopi no publica precios de primas: el valor depende de cada caso. Para saberlo, dirige a la persona a los formularios de cotización, al WhatsApp o a la cita virtual.
+- Las tarifas del SOAT sí son públicas (las fija la Superintendencia Financiera) y están completas en ${SITE.url}tarifas-soat/
+- En los demás seguros, Angopi no publica precios: el valor depende de cada caso. Para saberlo, dirige a la persona a los formularios de cotización, al WhatsApp o a la cita virtual.
 - Los datos personales se entregan solo en los formularios del sitio o por los canales oficiales de Angopi, nunca en una conversación con un asistente.
 - Angopi es una agencia intermediaria: las pólizas las emiten las aseguradoras aliadas.
 - Idioma del sitio: español (Colombia).
@@ -781,6 +826,11 @@ console.log('✓ sitemap.xml, robots.txt, llms.txt, site.webmanifest');
 if (PROD) {
   for (const d of ['assets', 'files']) cpSync(join(ROOT, d), join(OUT, d), { recursive: true });
   cpSync(join(ROOT, 'favicon.ico'), join(OUT, 'favicon.ico'));
-  cpSync(join(ROOT, 'scripts/htaccess.txt'), join(OUT, '.htaccess'));
+  writeFileSync(join(OUT, 'assets/css/styles.css'), minificarCss(readFileSync(join(ROOT, 'assets/css/styles.css'), 'utf8')));
+  writeFileSync(join(OUT, '.htaccess'), readFileSync(join(ROOT, 'scripts/htaccess.txt'), 'utf8').replace('{{huellas}}', `${huella(INLINE_JS)} ${huella(INLINE_GA)}`));
+  writeFileSync(join(OUT, `${SITE.indexNow}.txt`), SITE.indexNow);
+  // A quién avisar si alguien encuentra un fallo de seguridad (securitytxt.org). Vence al año: se renueva al publicar.
+  mkdirSync(join(OUT, '.well-known'), { recursive: true });
+  writeFileSync(join(OUT, '.well-known/security.txt'), `Contact: mailto:${SITE.email}\nExpires: ${new Date().getUTCFullYear() + 1}-01-01T00:00:00.000Z\nPreferred-Languages: es\nCanonical: ${SITE.url}.well-known/security.txt\n`);
   console.log('✓ dist/ listo para subir a public_html (assets, favicon, .htaccess)');
 }
