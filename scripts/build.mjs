@@ -511,7 +511,6 @@ ${body}
           <ul>
             ${NAV.map((n) => `<li><a href="${root}${n.href}">${n.label}</a></li>`).join('\n            ')}
             <li><a href="${root}tarifas-soat/">Precio del SOAT 2027</a></li>
-            <li><a href="${root}poliza-de-cumplimiento/">Póliza de cumplimiento</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -780,7 +779,7 @@ Razón social: ${SITE.legalName} · NIT ${SITE.nit} · ${SITE.city}, ${SITE.regi
 Contacto: WhatsApp ${SITE.phone1} · Teléfono ${SITE.phone2} · ${SITE.email} · Cita virtual: ${LINKS.calendly}
 
 ## Páginas principales
-${[enlace('', 'Inicio'), enlace('personas/', 'Seguros para personas'), enlace('empresas/', 'Seguros para empresas'), enlace('arrendamiento/', 'Seguro de arrendamiento SURA'), enlace('poliza-de-cumplimiento/', 'Póliza de cumplimiento'), enlace('tarifas-soat/', 'Precio del SOAT 2027'), enlace('contacto/', 'Contacto'), enlace('politica-de-datos/', 'Política de tratamiento de datos')].filter(Boolean).join('\n')}
+${[enlace('', 'Inicio'), enlace('personas/', 'Seguros para personas'), enlace('empresas/', 'Seguros para empresas'), enlace('arrendamiento/', 'Seguro de arrendamiento SURA'), enlace('tarifas-soat/', 'Precio del SOAT 2027'), enlace('contacto/', 'Contacto'), enlace('politica-de-datos/', 'Política de tratamiento de datos')].filter(Boolean).join('\n')}
 
 ## Seguros para personas
 Seguro de carro, moto, SOAT, vida, salud, hogar, viaje, estudiantil, mascotas, bicicleta, renta pensión, renta educativa, exequias, vida crédito protegido, hogar deudor y seguro de arrendamiento.
